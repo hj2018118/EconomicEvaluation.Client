@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="EconomicEvaluation.Client.Browser/EconomicEvaluation.Client.Browser.csproj" />
+  <Project Path="EconomicEvaluation.Client.Desktop/EconomicEvaluation.Client.Desktop.csproj" />
+  <Project Path="EconomicEvaluation.Client/EconomicEvaluation.Client.csproj" />
+</Solution>
