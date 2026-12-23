@@ -1,0 +1,108 @@
+log_format ee_main '$remote_addr - $remote_user [$time_local] "$request" '
+                   '$status $body_bytes_sent "$http_referer" '
+                   '"$http_user_agent" "$http_x_forwarded_for" '
+                   'rt=$request_time ua="$upstream_addr" us="$upstream_status" urt="$upstream_response_time"';
+
+log_format clientlog escape=json '$remote_addr - [$time_local] "$request" '
+                                '$status $body_bytes_sent rt=$request_time '
+                                'content_type="$content_type" request_length=$request_length '
+                                'body="$request_body"';
+
+server {
+    listen 80;
+    server_name _;
+
+    root /usr/share/nginx/html;
+    index index.html;
+
+    include /etc/nginx/mime.types;
+    etag on;
+
+    access_log /var/log/nginx/access.log ee_main;
+    error_log /var/log/nginx/error.log warn;
+
+    client_max_body_size 20m;
+    client_body_buffer_size 256k;
+    client_body_in_single_buffer on;
+
+    gzip on;
+    gzip_static on;
+    gzip_vary on;
+    gzip_proxied any;
+    gzip_min_length 1024;
+    gzip_types
+        text/plain
+        text/css
+        application/javascript
+        application/json
+        application/wasm
+        application/octet-stream
+        image/svg+xml;
+
+    # Brotli 优先于 gzip：brotli_static 直接分发 .NET publish 生成的 .br 预压缩文件
+    # （首屏体积比 gzip 再小约 20%）；无 .br 的文件由 brotli 实时压缩兜底；
+    # 不支持 br 的客户端自动回退 gzip。需要容器内自编译 nginx 二进制（见 Dockerfile）。
+    brotli on;
+    brotli_static on;
+    brotli_comp_level 5;
+    brotli_min_length 1024;
+    brotli_types
+        text/plain
+        text/css
+        application/javascript
+        application/json
+        application/wasm
+        application/octet-stream
+        image/svg+xml;
+
+    location = /index.html {
+        add_header Cache-Control "no-store" always;
+        try_files $uri =404;
+    }
+
+    location = /main.js {
+        expires 10m;
+        add_header Cache-Control "public, max-age=600, must-revalidate" always;
+        try_files $uri =404;
+    }
+
+    location = /app.css {
+        expires 10m;
+        add_header Cache-Control "public, max-age=600, must-revalidate" always;
+        try_files $uri =404;
+    }
+
+    location = /Configuration/economic_evaluation.config {
+        add_header Cache-Control "no-store" always;
+        try_files $uri =404;
+    }
+
+    location = /_framework/dotnet.js {
+        expires 10m;
+        add_header Cache-Control "public, max-age=600, must-revalidate" always;
+        try_files $uri =404;
+    }
+
+    location ^~ /_framework/ {
+        expires 30d;
+        add_header Cache-Control "public, max-age=2592000, immutable" always;
+        try_files $uri =404;
+    }
+
+    location = /api/client-logs {
+        access_log /var/log/nginx/client-logs.log clientlog;
+
+        if ($request_method != POST) {
+            return 405;
+        }
+
+        add_header Content-Type "text/plain; charset=utf-8" always;
+        return 204;
+    }
+
+__API_PROXY_LOCATIONS__
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}

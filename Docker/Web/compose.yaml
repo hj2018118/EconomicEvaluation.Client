@@ -1,0 +1,20 @@
+name: economicevaluation-web-standalone
+
+services:
+  economicevaluation-web:
+    build:
+      context: ../..
+      dockerfile: Docker/Web/Dockerfile
+    image: economicevaluation-web:local
+    container_name: economicevaluation-web
+    restart: unless-stopped
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    environment:
+      SERVER_BASE_URL: "${SERVER_BASE_URL:-__ORIGIN__}"
+      API_PROXY_PASS: "${API_PROXY_PASS:-http://192.168.65.254}"
+      REQUEST_TIMEOUT_SECONDS: "${REQUEST_TIMEOUT_SECONDS:-1200}"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./logs:/var/log/nginx
