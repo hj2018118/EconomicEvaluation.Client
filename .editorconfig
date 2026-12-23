@@ -1,0 +1,37 @@
+# 顶层 EditorConfig，统一本文档树下的编码与缩进约定
+# https://editorconfig.org
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+# 结构化 / 配置文件使用 2 空格缩进
+[*.{axaml,xml,csproj,props,targets,slnx,config,json,yml,yaml}]
+indent_size = 2
+
+# Markdown 保留行尾空白（用于强制换行）
+[*.md]
+trim_trailing_whitespace = false
+
+# 脚本
+[*.{ps1,sh,cmd,bat}]
+indent_size = 4
+
+# C# 基础约定
+[*.cs]
+indent_size = 4
+dotnet_sort_system_directives_first = true
+csharp_new_line_before_open_brace = all
+csharp_style_var_for_built_in_types = false:suggestion
+csharp_style_var_when_type_is_apparent = true:suggestion
+csharp_style_expression_bodied_methods = when_on_single_line:suggestion
+dotnet_style_qualification_for_field = false:suggestion
+dotnet_style_qualification_for_property = false:suggestion
+dotnet_style_qualification_for_method = false:suggestion
+dotnet_style_qualification_for_event = false:suggestion
+dotnet_style_require_accessibility_modifiers = for_non_interface_members:suggestion

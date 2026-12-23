@@ -1,0 +1,32 @@
+# 归一化换行符，避免跨平台差异造成的无意义 diff
+* text=auto eol=lf
+
+# 源码与脚本
+*.cs        text diff=csharp
+*.axaml     text
+*.csproj    text
+*.props     text
+*.slnx      text
+*.json      text
+*.config    text
+*.md        text
+*.yml       text
+*.yaml      text
+*.ps1       text
+*.sh        text
+
+# 二进制资源（不做换行符转换，diff 视为二进制）
+*.png       binary
+*.ico       binary
+*.bmp       binary
+*.ttf       binary
+*.otf       binary
+*.wasm      binary
+
+# 构建产物在 GitHub 语言统计中折叠
+bin/**      linguist-generated=true
+obj/**      linguist-generated=true
+artifacts/** linguist-generated=true
+
+# 文档语言统计调整
+*.md        linguist-documentation=true
