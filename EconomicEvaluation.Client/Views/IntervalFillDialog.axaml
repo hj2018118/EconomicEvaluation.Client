@@ -1,0 +1,154 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:EconomicEvaluation.Client.ViewModels"
+        mc:Ignorable="d" 
+        x:Class="EconomicEvaluation.Client.IntervalFillDialog"
+        x:DataType="vm:IntervalFillDialogViewModel"
+        Width="400"
+        Height="610"
+        Title="等间隔/间断填充">
+
+    <Border Padding="24" Background="White">
+        <StackPanel Spacing="16">
+            <StackPanel Spacing="4">
+                <TextBlock Text="等间隔/间断填充" FontSize="20" FontWeight="Normal" HorizontalAlignment="Center" Foreground="#1F2937" />
+                <TextBlock Text="按 填N个、间隔M个 的规律填充，可选先填后跳或先跳后填；等差/等比数列在所有年份连续推算，间隔位置不落值" FontSize="12" Foreground="#6B7280" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center" />
+            </StackPanel>
+            
+            <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="12" ColumnSpacing="12">
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="填写个数:" VerticalAlignment="Center" FontSize="14" Foreground="#374151" />
+                <TextBox Grid.Row="0" Grid.Column="1" 
+                         x:Name="FillCountTextBox"
+                         Text="{Binding FillCount}" 
+                         PlaceholderText="每轮填写几个（如4）"
+                         MinHeight="36"
+                         FontSize="14"
+                         Padding="10"
+                         CornerRadius="8"
+                         BorderBrush="#E5E7EB"
+                         BorderThickness="1" 
+                         Background="#FAFAFA" />
+                
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="间隔:" VerticalAlignment="Center" FontSize="14" Foreground="#374151" />
+                <TextBox Grid.Row="1" Grid.Column="1" 
+                         x:Name="SkipCountTextBox"
+                         Text="{Binding SkipCount}" 
+                         PlaceholderText="两个填写组之间跳过几个（如1）"
+                         MinHeight="36"
+                         FontSize="14"
+                         Padding="10"
+                         CornerRadius="8"
+                         BorderBrush="#E5E7EB"
+                         BorderThickness="1" 
+                         Background="#FAFAFA" />
+                
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="起始值:" VerticalAlignment="Center" FontSize="14" Foreground="#374151" />
+                <TextBox Grid.Row="2" Grid.Column="1" 
+                         x:Name="StartValueTextBox"
+                         Text="{Binding StartValue}" 
+                         PlaceholderText="请输入起始值"
+                         MinHeight="36"
+                         FontSize="14"
+                         Padding="10"
+                         CornerRadius="8"
+                         BorderBrush="#E5E7EB"
+                         BorderThickness="1" 
+                         Background="#FAFAFA" />
+                
+                <TextBlock Grid.Row="3" Grid.Column="0" Text="公差/公比:" VerticalAlignment="Center" FontSize="14" Foreground="#374151" />
+                <TextBox Grid.Row="3" Grid.Column="1" 
+                         x:Name="StepValueTextBox"
+                         Text="{Binding StepValue}" 
+                         PlaceholderText="等差填公差，等比填公比"
+                         MinHeight="36"
+                         FontSize="14"
+                         Padding="10"
+                         CornerRadius="8"
+                         BorderBrush="#E5E7EB"
+                         BorderThickness="1" 
+                         Background="#FAFAFA" />
+                
+                <TextBlock Grid.Row="4" Grid.Column="0" Text="起始年:" VerticalAlignment="Center" FontSize="14" Foreground="#374151" />
+                <ComboBox Grid.Row="4" Grid.Column="1" 
+                          ItemsSource="{Binding Years}" 
+                          SelectedItem="{Binding StartYear}"
+                          MinHeight="36"
+                          FontSize="14"
+                          Padding="10"
+                          CornerRadius="8"
+                          BorderBrush="#E5E7EB"
+                          BorderThickness="1"
+                          Background="White" />
+                
+                <TextBlock Grid.Row="5" Grid.Column="0" Text="结束年:" VerticalAlignment="Center" FontSize="14" Foreground="#374151" />
+                <ComboBox Grid.Row="5" Grid.Column="1" 
+                          ItemsSource="{Binding Years}" 
+                          SelectedItem="{Binding EndYear}"
+                          MinHeight="36"
+                          FontSize="14"
+                          Padding="10"
+                          CornerRadius="8"
+                          BorderBrush="#E5E7EB"
+                          BorderThickness="1"
+                          Background="White" />
+                
+                <TextBlock Grid.Row="6" Grid.Column="0" Text="数列类型:" VerticalAlignment="Center" FontSize="14" Foreground="#374151" />
+                <ComboBox Grid.Row="6" Grid.Column="1" 
+                          ItemsSource="{Binding SkipModes}" 
+                          SelectedItem="{Binding SelectedSkipMode}"
+                          MinHeight="36"
+                          FontSize="14"
+                          Padding="10"
+                          CornerRadius="8"
+                          BorderBrush="#E5E7EB"
+                          BorderThickness="1"
+                          Background="White" />
+                
+                <TextBlock Grid.Row="7" Grid.Column="0" Text="起始方式:" VerticalAlignment="Center" FontSize="14" Foreground="#374151" />
+                <ComboBox Grid.Row="7" Grid.Column="1" 
+                          ItemsSource="{Binding FillStartModes}" 
+                          SelectedItem="{Binding SelectedFillStart}"
+                          MinHeight="36"
+                          FontSize="14"
+                          Padding="10"
+                          CornerRadius="8"
+                          BorderBrush="#E5E7EB"
+                          BorderThickness="1"
+                          Background="White" />
+            </Grid>
+            
+            <StackPanel Orientation="Horizontal" Spacing="16" HorizontalAlignment="Center" Margin="0,4,0,0">
+                <Button Content="取消" 
+                        Command="{Binding CancelCommand}" 
+                        MinWidth="100"
+                        MinHeight="38"
+                        FontSize="14"
+                        CornerRadius="8"
+                        Background="#F3F4F6"
+                        Foreground="#374151"
+                        BorderThickness="0" 
+                        HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
+                <Button Content="确认" 
+                        Command="{Binding ConfirmCommand}" 
+                        MinWidth="100"
+                        MinHeight="38"
+                        FontSize="14"
+                        CornerRadius="8"
+                        Background="#2563EB"
+                        Foreground="White"
+                        BorderThickness="0" 
+                        HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
+            </StackPanel>
+            
+            <TextBlock Text="{Binding ErrorMessage}" 
+                       FontSize="12" 
+                       Foreground="#DC2626" 
+                       HorizontalAlignment="Center"
+                       TextWrapping="Wrap"
+                       TextAlignment="Center"
+                       IsVisible="{Binding ShowError}" />
+        </StackPanel>
+    </Border>
+</Window>

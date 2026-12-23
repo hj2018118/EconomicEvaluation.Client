@@ -1,0 +1,58 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="550"
+             x:Class="EconomicEvaluation.Client.CreatPro">
+   <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+    <StackPanel Spacing="14" Margin="14">
+
+      <Grid ColumnDefinitions="140,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="10">
+
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="项目名称" VerticalAlignment="Center" />
+        <TextBox Grid.Row="1" Grid.Column="1" Name="ProjectNameTextBox" PlaceholderText="例如：示例项目" Width="295" HorizontalAlignment="Left" />
+
+        <TextBlock Grid.Row="2" Grid.Column="0" Text="项目起始时间(年)" VerticalAlignment="Center" />
+        <DatePicker Grid.Row="2" Grid.Column="1" Name="ProjectBeginYearPicker" Width="200" HorizontalAlignment="Left"
+                    DayVisible="False" MonthVisible="False" YearVisible="True" />
+
+        <TextBlock Grid.Row="3" Grid.Column="0" Text="项目计算期(年)" VerticalAlignment="Center" />
+        <TextBox Grid.Row="3" Grid.Column="1" Name="ProjectTimeTextBox" PlaceholderText="例如：10" Width="295" HorizontalAlignment="Left"/>
+
+        <TextBlock Grid.Row="4" Grid.Column="0" Text="项目投资期(年)" VerticalAlignment="Center" />
+        <TextBox Grid.Row="4" Grid.Column="1" Name="ProjectBuildTimeTextBox" PlaceholderText="例如：2" Width="295" HorizontalAlignment="Left"/>
+
+        <TextBlock Grid.Row="5" Grid.Column="0" Text="基准收益率（%）" VerticalAlignment="Center" />
+        <TextBox Grid.Row="5" Grid.Column="1" Name="DiscountRateTextBox" PlaceholderText="例如：8" Width="295" HorizontalAlignment="Left"/>
+
+        <TextBlock Grid.Row="6" Grid.Column="0" Text="评价类型" VerticalAlignment="Center" />
+        <ComboBox Grid.Row="6" Grid.Column="1" Name="EvaluationTypeComboBox" PlaceholderText="请选择评价类型" Width="295" HorizontalAlignment="Left"/>
+
+        <TextBlock Grid.Row="7" Grid.Column="0" Text="项目类型" VerticalAlignment="Center" />
+        <ComboBox Grid.Row="7" Grid.Column="1" Name="ProjectClassesComboBox" PlaceholderText="请选择项目类型" Width="295" HorizontalAlignment="Left"/>
+
+        <TextBlock Grid.Row="8" Grid.Column="0" Text="计算模版名称" VerticalAlignment="Center" />
+        <ComboBox Grid.Row="8" Grid.Column="1" Name="ProjectMathTemplateComboBox" PlaceholderText="请选择计算模版" Width="295" HorizontalAlignment="Left" />
+
+        <TextBlock Grid.Row="9" Grid.Column="0" Grid.ColumnSpan="2" Name="TemplateIllustrate" VerticalAlignment="Center" HorizontalAlignment="Left" TextWrapping="Wrap" />
+      </Grid>
+
+      <Border Background="{DynamicResource MmSurfaceAltBrush}" CornerRadius="12" Padding="12">
+        <StackPanel Spacing="10">
+          <TextBlock Text="保存位置" FontWeight="Normal" />
+          <StackPanel Orientation="Horizontal" Spacing="14">
+            <RadioButton Name="SaveLocalRadio" GroupName="SaveTarget" Content="本地文件" IsChecked="True" />
+            <RadioButton Name="SaveCloudRadio" GroupName="SaveTarget" Content="云端（上传服务器）" IsEnabled="False"/>
+          </StackPanel>
+          <TextBlock Text="本地：弹出保存对话框；云端：上传 JSON 到服务器账号目录（暂不可用）。" Foreground="{DynamicResource MmSubTextBrush}" TextWrapping="Wrap" />
+        </StackPanel>
+      </Border>
+
+      <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Left">
+        <Button Name="CreateButton" Content="创建并保存" Click="CreateButton_OnClick" />
+      </StackPanel>
+
+      <TextBlock Name="StatusTextBlock" TextWrapping="Wrap" Foreground="{DynamicResource MmSubTextBrush}" />
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

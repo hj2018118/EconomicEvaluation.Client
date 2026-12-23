@@ -1,0 +1,76 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;net10.0-browser</TargetFrameworks>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <AcceptNPOIOSMFLicense>true</AcceptNPOIOSMFLicense>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net10.0-browser'">
+    <DefineConstants>$(DefineConstants);BROWSER</DefineConstants>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  
+  <ItemGroup>
+    <!-- 桌面端：嵌入完整字体与全部图标资源 -->
+    <AvaloniaResource Include="Assets\**"
+                      Exclude="Assets\webfonts\**"
+                      Condition="'$(TargetFramework)' != 'net10.0-browser'" />
+    <!-- 浏览器端：WASM 载荷对带宽敏感，仅嵌入子集字体（由 scripts/subset_web_fonts.py 生成），
+         并排除仅桌面窗口使用的窗口图标（经济评价系统.png 约 2.9MB、经济评价系统web.png 约 1.1MB，
+         仅被 MathWindow/MainWindow 引用，浏览器端不会实例化这两个窗口） -->
+    <AvaloniaResource Include="Assets\**"
+                      Exclude="Assets\fonts\**;Assets\webfonts\**;Assets\ico\经济评价系统.png;Assets\ico\经济评价系统web.png"
+                      Condition="'$(TargetFramework)' == 'net10.0-browser'" />
+    <AvaloniaResource Include="Assets\webfonts\**"
+                      Condition="'$(TargetFramework)' == 'net10.0-browser'" />
+    <None Include="Configuration\**">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <!-- 社区版内置计算模板：使用仓库内模板快照，随客户端打包分发（离线可用，冻结快照） -->
+  <ItemGroup>
+    <None Include="..\Templates\ServerTemplate\**\*"
+          Link="Templates\ServerTemplate\%(RecursiveDir)%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  
+
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Themes.Fluent" />
+    <PackageReference Include="Avalonia.Fonts.Inter" />
+    <PackageReference Include="Avalonia.Controls.DataGrid" />
+    <PackageReference Include="Avalonia.AvaloniaEdit" />
+    <PackageReference Include="AvaloniaUI.DiagnosticsSupport">
+      <IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
+      <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="ClosedXML" />
+    <PackageReference Include="NPOI" />
+    <PackageReference Include="System.Security.Cryptography.Xml" />
+    <PackageReference Include="Markdig" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Views\MathChatView.axaml.cs">
+      <DependentUpon>MathChatView.axaml</DependentUpon>
+    </Compile>
+    <Compile Update="Views\MathView.axaml.cs">
+      <DependentUpon>MathView.axaml</DependentUpon>
+    </Compile>
+    <Compile Update="Views\TableControl.axaml.cs">
+      <DependentUpon>TableControl.axaml</DependentUpon>
+    </Compile>
+    <Compile Update="Views\MathWindow.axaml.cs">
+      <DependentUpon>MathWindow.axaml</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  
+  
+
+</Project>

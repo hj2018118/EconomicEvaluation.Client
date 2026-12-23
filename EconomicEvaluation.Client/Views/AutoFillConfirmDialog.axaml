@@ -1,0 +1,56 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:EconomicEvaluation.Client.ViewModels"
+        mc:Ignorable="d"
+        x:Class="EconomicEvaluation.Client.AutoFillConfirmDialog"
+        x:DataType="vm:AutoFillConfirmDialogViewModel"
+        Width="450"
+        Height="280"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False"
+        Title="自动填充确认">
+    <Design.DataContext>
+        <vm:AutoFillConfirmDialogViewModel />
+    </Design.DataContext>
+
+    <Border Padding="28" Background="White">
+        <StackPanel Spacing="20">
+            <StackPanel Spacing="8">
+                <TextBlock Text="⚡ 自动填充" FontSize="22" FontWeight="Normal" HorizontalAlignment="Center" Foreground="#1F2937" />
+                <TextBlock Text="工作流已完成，是否执行自动填充？" FontSize="14" Foreground="#6B7280" HorizontalAlignment="Center" TextWrapping="Wrap" />
+            </StackPanel>
+
+            <Border Background="#FEF3C7" CornerRadius="8" Padding="16" BorderBrush="#FDE68A" BorderThickness="1">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="自动填充将使用大语言模型根据您填写的工作流参数自动计算并填充项目结果。" FontSize="13" Foreground="#92400E" TextWrapping="Wrap" />
+                    <TextBlock Text="此操作可能需要一些时间，请耐心等待。" FontSize="13" Foreground="#92400E" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <StackPanel Orientation="Horizontal" Spacing="16" HorizontalAlignment="Center" Margin="0,8,0,0">
+                <Button Content="取消"
+                        Command="{Binding CancelCommand}"
+                        MinWidth="120"
+                        MinHeight="42"
+                        FontSize="14"
+                        FontWeight="Normal"
+                        CornerRadius="8"
+                        Background="#F3F4F6"
+                        Foreground="#374151"
+                        BorderThickness="0" />
+                <Button Content="确认执行"
+                        Command="{Binding ConfirmCommand}"
+                        MinWidth="120"
+                        MinHeight="42"
+                        FontSize="14"
+                        FontWeight="Normal"
+                        CornerRadius="8"
+                        Background="#2563EB"
+                        Foreground="White"
+                        BorderThickness="0" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>

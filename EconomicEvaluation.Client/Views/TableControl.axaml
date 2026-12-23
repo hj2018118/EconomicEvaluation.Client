@@ -1,0 +1,43 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="EconomicEvaluation.Client.Views.TableControl">
+
+    <Grid Name="RootGrid">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Margin="0,0,0,8" Padding="16">
+            <TextBlock Name="TitleBlock" FontSize="18" FontWeight="Normal" />
+        </Border>
+
+        <Border Grid.Row="1" 
+                Background="White"
+                BorderBrush="LightGray"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="12">
+            <ScrollViewer Name="ScrollContainer" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Auto">
+                <StackPanel Name="TableContainer" />
+            </ScrollViewer>
+        </Border>
+
+        <ScrollBar Grid.Row="2" 
+                   Name="HorizontalScrollBar" 
+                   Orientation="Horizontal"
+                   Margin="12,4,12,0"
+                   IsVisible="False"/>
+
+        <TextBlock Grid.Row="1" 
+                   Name="ErrorTextBlock"
+                   Foreground="Red"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center"
+                   IsVisible="False"/>
+    </Grid>
+</UserControl>

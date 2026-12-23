@@ -1,0 +1,27 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:EconomicEvaluation.Client.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="600"
+             x:Class="EconomicEvaluation.Client.Views.MarkdownEditor"
+             x:DataType="vm:DocumentViewModel">
+  <UserControl.Resources>
+    <ContextMenu x:Key="EditorContextMenu">
+      <MenuItem Header="复制" Command="{Binding CopyCommand}" />
+      <MenuItem Header="发送到对话" Command="{Binding SendToChatCommand}" />
+    </ContextMenu>
+  </UserControl.Resources>
+
+  <Border Background="White" BorderBrush="#E5E7EB" BorderThickness="1" CornerRadius="8">
+    <TextBox x:Name="Editor"
+             FontFamily="Consolas, Monaco, fonts:EconomicEvaluation#Alibaba PuHuiTi 3.0 55 Regular, fonts:EconomicEvaluation#Noto Color Emoji, monospace"
+             FontSize="12"
+             AcceptsReturn="True"
+             AcceptsTab="True"
+             TextWrapping="Wrap"
+             IsReadOnly="False"
+             Focusable="True"
+             ContextMenu="{StaticResource EditorContextMenu}" />
+  </Border>
+</UserControl>

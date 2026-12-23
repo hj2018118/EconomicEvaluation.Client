@@ -1,0 +1,153 @@
+{
+  "新建项目信息模版": "./NewProjetcInfoTemplate.json",
+  "项目模板": {
+    "公路项目": {
+      "高等级公路项目默认模板": {
+        "计算公式模板": "RoadMathDefaultTemplate.json",
+        "文档模板": "TrafficProjectEconomicEvaluationTemplate.md",
+        "chat提示工作流": "RoadMathWorkflow.json",
+        "default_prompt": "ChatFillTemplate.json",
+        "评价类型": "国民经济评价",
+        "模板说明": "用于高等级公路项目国民经济评价的默认模板，标准计算公式，包括投资估算、维护费用、运营成本节约效益、旅客时间节约效益及交通事故降低节约效益指标。"
+      },
+      "低等级公路项目默认模板": {
+        "计算公式模板": "RoadMathDefaultTemplate.json",
+        "文档模板": "TrafficProjectEconomicEvaluationTemplate.md",
+        "chat提示工作流": "RoadMathWorkflow.json",
+        "default_prompt": "ChatFillTemplate.json",
+        "评价类型": "国民经济评价",
+        "模板说明": "用于低等级公路项目国民经济评价的默认模板，标准计算公式，包括投资估算、维护费用、运营成本节约效益、旅客时间节约效益及交通事故降低节约效益指标。"
+      },
+      "高等级公路项目财务评价模板": {
+        "计算公式模板": "HighwayFinancialMathTemplate.json",
+        "文档模板": "HighwayFinancialEvaluationTemplate.md",
+        "chat提示工作流": "RoadMathWorkflow.json",
+        "default_prompt": "ChatFillTemplate.json",
+        "评价类型": "财务评价",
+        "模板说明": "用于高等级公路项目财务评价的模板，以通行费收入为核心的财务口径，包括投资估算、维护费用与通行费收入指标，采用财务净现值、财务内部收益率等财务评价指标。"
+      },
+      "低等级公路项目财务评价模板": {
+        "计算公式模板": "HighwayFinancialMathTemplate.json",
+        "文档模板": "HighwayFinancialEvaluationTemplate.md",
+        "chat提示工作流": "RoadMathWorkflow.json",
+        "default_prompt": "ChatFillTemplate.json",
+        "评价类型": "财务评价",
+        "模板说明": "用于低等级公路项目财务评价的模板，以通行费收入为核心的财务口径，包括投资估算、维护费用与通行费收入指标，采用财务净现值、财务内部收益率等财务评价指标。"
+      }
+    },
+    "市政工程": {
+      "道路桥隧工程默认模板": {
+        "计算公式模板": "RoadBridgeMathTemplate.json",
+        "文档模板": "RoadBridgeEvaluationTemplate.md",
+        "chat提示工作流": "RoadBridgeWorkflow.json",
+        "default_prompt": "RoadBridgeChatFillTemplate.json",
+        "评价类型": "国民经济评价",
+        "模板说明": "用于道路桥隧工程国民经济评价的默认模板，涵盖建筑安装工程费、设备购置费、工程建设其他费用等投资成本，日常养护、专项检查、大修、照明通风电费等运营费用，以及通行能力改善、旅客时间节约、交通事故减少等效益指标。"
+      },
+      "道路桥隧工程财务评价模板": {
+        "计算公式模板": "RoadBridgeFinancialMathTemplate.json",
+        "文档模板": "RoadBridgeFinancialEvaluationTemplate.md",
+        "chat提示工作流": "RoadBridgeWorkflow.json",
+        "default_prompt": "RoadBridgeChatFillTemplate.json",
+        "评价类型": "财务评价",
+        "模板说明": "用于道路桥隧工程财务评价的模板，以通行费收入为核心的财务口径，涵盖投资成本、养护维修与照明通风电费，采用财务净现值、财务内部收益率等财务评价指标。"
+      },
+      "市政道路项目默认模板": {
+        "计算公式模板": "RoadMathDefaultTemplate.json",
+        "文档模板": "TrafficProjectEconomicEvaluationTemplate.md",
+        "chat提示工作流": "RoadMathWorkflow.json",
+        "default_prompt": "ChatFillTemplate.json",
+        "评价类型": "国民经济评价",
+        "模板说明": "用于市政道路项目国民经济评价的默认模板，标准计算公式，包括投资估算、维护费用、运营成本节约效益、旅客时间节约效益及交通事故降低节约效益指标。"
+      },
+      "市政道路项目财务评价模板": {
+        "计算公式模板": "HighwayFinancialMathTemplate.json",
+        "文档模板": "HighwayFinancialEvaluationTemplate.md",
+        "chat提示工作流": "RoadMathWorkflow.json",
+        "default_prompt": "ChatFillTemplate.json",
+        "评价类型": "财务评价",
+        "模板说明": "用于市政道路项目财务评价的模板，以通行费收入为核心的财务口径，包括投资估算、维护费用与通行费收入指标，采用财务净现值、财务内部收益率等财务评价指标。"
+      },
+      "给排水工程默认模板": {
+        "计算公式模板": "WaterDrainageMathTemplate.json",
+        "文档模板": "WaterDrainageEvaluationTemplate.md",
+        "chat提示工作流": "WaterDrainageWorkflow.json",
+        "default_prompt": "WaterDrainageChatFillTemplate.json",
+        "评价类型": "财务评价",
+        "模板说明": "用于给排水工程财务评价的默认模板，涵盖电费、药剂费、人工、维护维修、污泥处置、管网漏损等运营费用，以及供水收入、污水处理费收入、污染削减、水质改善等效益指标。"
+      },
+      "给排水工程国民经济评价模板": {
+        "计算公式模板": "WaterDrainageMathTemplate.json",
+        "文档模板": "WaterDrainageNationalEconomicEvaluationTemplate.md",
+        "chat提示工作流": "WaterDrainageWorkflow.json",
+        "default_prompt": "WaterDrainageChatFillTemplate.json",
+        "评价类型": "国民经济评价",
+        "模板说明": "用于给排水工程国民经济评价的模板，在供水收入、污水处理费收入基础上，按影子价格口径计入污染削减、水质改善等外部效益，采用经济净现值、经济内部收益率等国民经济评价指标。"
+      },
+      "燃气工程默认模板": {
+        "计算公式模板": "GasMathTemplate.json",
+        "文档模板": "GasEvaluationTemplate.md",
+        "chat提示工作流": "GasWorkflow.json",
+        "default_prompt": "GasChatFillTemplate.json",
+        "评价类型": "财务评价",
+        "模板说明": "用于燃气工程财务评价的默认模板，涵盖电费、人工、管网维护、燃气损耗等运营费用，以及燃气销售收入、替代燃煤环境效益等效益指标。"
+      },
+      "燃气工程国民经济评价模板": {
+        "计算公式模板": "GasMathTemplate.json",
+        "文档模板": "GasNationalEconomicEvaluationTemplate.md",
+        "chat提示工作流": "GasWorkflow.json",
+        "default_prompt": "GasChatFillTemplate.json",
+        "评价类型": "国民经济评价",
+        "模板说明": "用于燃气工程国民经济评价的模板，在燃气销售收入基础上，按影子价格口径计入替代燃煤环境效益等外部效益，采用经济净现值、经济内部收益率等国民经济评价指标。"
+      },
+      "供热工程默认模板": {
+        "计算公式模板": "HeatingMathTemplate.json",
+        "文档模板": "HeatingEvaluationTemplate.md",
+        "chat提示工作流": "HeatingWorkflow.json",
+        "default_prompt": "HeatingChatFillTemplate.json",
+        "评价类型": "财务评价",
+        "模板说明": "用于供热工程财务评价的默认模板，涵盖燃料费、电费、人工、维护维修、水费等运营费用，以及供热收入、替代分散燃煤环境效益、节能效益等效益指标。"
+      },
+      "供热工程国民经济评价模板": {
+        "计算公式模板": "HeatingMathTemplate.json",
+        "文档模板": "HeatingNationalEconomicEvaluationTemplate.md",
+        "chat提示工作流": "HeatingWorkflow.json",
+        "default_prompt": "HeatingChatFillTemplate.json",
+        "评价类型": "国民经济评价",
+        "模板说明": "用于供热工程国民经济评价的模板，在供热收入基础上，按影子价格口径计入替代分散燃煤环境效益、节能效益等外部效益，采用经济净现值、经济内部收益率等国民经济评价指标。"
+      },
+      "园林绿化工程默认模板": {
+        "计算公式模板": "LandscapingMathTemplate.json",
+        "文档模板": "LandscapingEvaluationTemplate.md",
+        "chat提示工作流": "LandscapingWorkflow.json",
+        "default_prompt": "LandscapingChatFillTemplate.json",
+        "评价类型": "财务评价",
+        "模板说明": "用于园林绿化工程财务评价的默认模板，涵盖灌溉水费、施肥农药、修剪养护人工、设施维护等运营费用，以及生态固碳释氧、景观与周边地价提升、滞尘降噪等效益指标。"
+      },
+      "园林绿化工程国民经济评价模板": {
+        "计算公式模板": "LandscapingMathTemplate.json",
+        "文档模板": "LandscapingNationalEconomicEvaluationTemplate.md",
+        "chat提示工作流": "LandscapingWorkflow.json",
+        "default_prompt": "LandscapingChatFillTemplate.json",
+        "评价类型": "国民经济评价",
+        "模板说明": "用于园林绿化工程国民经济评价的模板，按影子价格口径计入生态固碳释氧、景观与周边地价提升、滞尘降噪等外部效益，采用经济净现值、经济内部收益率等国民经济评价指标。"
+      },
+      "环境卫生工程默认模板": {
+        "计算公式模板": "SanitationMathTemplate.json",
+        "文档模板": "SanitationEvaluationTemplate.md",
+        "chat提示工作流": "SanitationWorkflow.json",
+        "default_prompt": "SanitationChatFillTemplate.json",
+        "评价类型": "财务评价",
+        "模板说明": "用于环境卫生工程财务评价的默认模板，涵盖收运车辆燃料费、人工、中转站运营、设备维护等运营费用，以及垃圾收运服务收入、环境卫生改善、资源化回收等效益指标。"
+      },
+      "环境卫生工程国民经济评价模板": {
+        "计算公式模板": "SanitationMathTemplate.json",
+        "文档模板": "SanitationNationalEconomicEvaluationTemplate.md",
+        "chat提示工作流": "SanitationWorkflow.json",
+        "default_prompt": "SanitationChatFillTemplate.json",
+        "评价类型": "国民经济评价",
+        "模板说明": "用于环境卫生工程国民经济评价的模板，在垃圾收运服务收入基础上，按影子价格口径计入环境卫生改善、资源化回收等外部效益，采用经济净现值、经济内部收益率等国民经济评价指标。"
+      }
+    }
+  }
+}

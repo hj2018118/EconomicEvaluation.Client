@@ -1,0 +1,286 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:EconomicEvaluation.Client.ViewModels"
+             xmlns:views="clr-namespace:EconomicEvaluation.Client.Views"
+             mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="600"
+             x:Class="EconomicEvaluation.Client.DocumentView"
+             x:DataType="vm:DocumentViewModel">
+  <UserControl.DataContext>
+    <vm:DocumentViewModel />
+  </UserControl.DataContext>
+
+  <UserControl.Resources>
+    <ContextMenu x:Key="DocumentToolsMenu">
+      <MenuItem Header="调整模式">
+        <MenuItem Header="自由指令" Command="{Binding SetAdjustModeCommand}" CommandParameter="{x:Static vm:DocumentChatAdjustMode.Free}" />
+        <MenuItem Header="优化选中文本" Command="{Binding SetAdjustModeCommand}" CommandParameter="{x:Static vm:DocumentChatAdjustMode.OptimizeSelection}" />
+        <MenuItem Header="补全缺失章节" Command="{Binding SetAdjustModeCommand}" CommandParameter="{x:Static vm:DocumentChatAdjustMode.FillMissingSections}" />
+        <MenuItem Header="格式规范化" Command="{Binding SetAdjustModeCommand}" CommandParameter="{x:Static vm:DocumentChatAdjustMode.NormalizeFormat}" />
+      </MenuItem>
+      <MenuItem Header="保存文档到项目文件" Command="{Binding SaveDocumentCommand}" />
+      <Separator />
+      <MenuItem Header="项目结构示例">
+        <MenuItem Header="查看示例内容" Command="{Binding ViewExampleSchemaCommand}" />
+        <MenuItem Header="选择示例文件" Command="{Binding SelectExampleSchemaFileCommand}" />
+      </MenuItem>
+    </ContextMenu>
+  </UserControl.Resources>
+
+  <UserControl.Styles>
+    <Style Selector="Button.chat-primary">
+      <Setter Property="Background" Value="#3B82F6" />
+      <Setter Property="Foreground" Value="White" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="Padding" Value="14,10" />
+      <Setter Property="FontWeight" Value="700" />
+      <Setter Property="Height" Value="32" />
+    </Style>
+    <Style Selector="Button.chat-secondary">
+      <Setter Property="Background" Value="White" />
+      <Setter Property="Foreground" Value="#111827" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="Padding" Value="14,10" />
+      <Setter Property="BorderBrush" Value="#E5E7EB" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="Height" Value="32" />
+    </Style>
+    <Style Selector="TextBox.chat-input">
+      <Setter Property="Background" Value="White" />
+      <Setter Property="BorderBrush" Value="#E5E7EB" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="12" />
+      <Setter Property="Padding" Value="12,10" />
+      <Setter Property="Foreground" Value="#000000" />
+      <Setter Property="CaretBrush" Value="#000000" />
+    </Style>
+    <Style Selector="TextBox.chat-input-flat">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="CornerRadius" Value="0" />
+      <Setter Property="Padding" Value="12,10" />
+      <Setter Property="Foreground" Value="#000000" />
+      <Setter Property="CaretBrush" Value="#000000" />
+    </Style>
+    <Style Selector="ToggleSwitch#RenderToggle">
+      <Setter Property="OnContent" Value="" />
+      <Setter Property="OffContent" Value="" />
+      <Setter Property="MinWidth" Value="44" />
+      <Setter Property="MinHeight" Value="22" />
+    </Style>
+    <Style Selector="TextBlock.toggle-label">
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="TextBlock.toggle-label-active">
+      <Setter Property="Foreground" Value="#111827" />
+      <Setter Property="FontWeight" Value="700" />
+    </Style>
+    <Style Selector="TextBlock.toggle-label-inactive">
+      <Setter Property="Foreground" Value="#6B7280" />
+      <Setter Property="FontWeight" Value="600" />
+    </Style>
+    <Style Selector="Border.view-toggle">
+      <Setter Property="Background" Value="#F9FAFB" />
+      <Setter Property="BorderBrush" Value="#E5E7EB" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="999" />
+      <Setter Property="Padding" Value="12,0" />
+      <Setter Property="Height" Value="32" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Border.chat-input-bar">
+      <Setter Property="Background" Value="#FFFFFF" />
+      <Setter Property="BorderBrush" Value="#E5E7EB" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="16" />
+      <Setter Property="Padding" Value="10" />
+      <Setter Property="BoxShadow" Value="0 10 30 0 #0A000000" />
+    </Style>
+  </UserControl.Styles>
+
+  <Grid ColumnDefinitions="*,6,*">
+    <Border Grid.Column="0" Background="#F6F7FB" Padding="12">
+      <Grid RowDefinitions="Auto,Auto,*">
+        <TextBlock x:Name="TableTitleText" 
+                   Grid.Row="0"
+                   Text="文档生成结果"
+                   Foreground="#111827"
+                   FontSize="14"
+                   FontWeight="Normal"
+                   Margin="12,12,12,6"/>
+        <Grid Grid.Row="1"
+              ColumnDefinitions="Auto,Auto,*,Auto"
+              ColumnSpacing="8"
+              Margin="12,0,12,10">
+          <Button Grid.Column="0"
+                  Content="生成"
+                  Classes="chat-primary"
+                  Padding="10,6"
+                  FontSize="12"
+                  Command="{Binding GenerateDocumentCommand}" />
+          <Button Grid.Column="1"
+                  Content="保存"
+                  Classes="chat-secondary"
+                  Padding="10,6"
+                  FontSize="12"
+                  Command="{Binding SaveDocumentCommand}" />
+          <Border Grid.Column="3" Classes="view-toggle">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="6">
+              <TextBlock Text="原始格式" Classes="toggle-label toggle-label-active" IsVisible="{Binding !IsRenderedView}" />
+              <TextBlock Text="原始格式" Classes="toggle-label toggle-label-inactive" IsVisible="{Binding IsRenderedView}" />
+              <ToggleSwitch x:Name="RenderToggle"
+                            IsChecked="{Binding IsRenderedView, Mode=TwoWay}"
+                            VerticalAlignment="Center" />
+              <TextBlock Text="渲染格式" Classes="toggle-label toggle-label-inactive" IsVisible="{Binding !IsRenderedView}" />
+              <TextBlock Text="渲染格式" Classes="toggle-label toggle-label-active" IsVisible="{Binding IsRenderedView}" />
+            </StackPanel>
+          </Border>
+        </Grid>
+        <Border Grid.Row="2"
+                Background="White"
+                BorderBrush="#E5E7EB"
+                BorderThickness="1"
+                CornerRadius="8"
+                Margin="0">
+          <ScrollViewer VerticalScrollBarVisibility="Auto"
+                        HorizontalScrollBarVisibility="Auto">
+            <Grid>
+              <views:MarkdownEditor x:Name="RawContentEditor"
+                                   IsVisible="{Binding !IsRenderedView}"
+                                   Text="{Binding CurrentMarkdown, Mode=TwoWay}"
+                                   SelectedText="{Binding SelectedText, Mode=TwoWay}" />
+              <views:MarkdownRenderer x:Name="RenderedContentControl" 
+                                      IsVisible="{Binding IsRenderedView}"
+                                      MarkdownText="{Binding CurrentMarkdown}" />
+            </Grid>
+          </ScrollViewer>
+        </Border>
+      </Grid>
+    </Border>
+
+    <GridSplitter Grid.Column="1"
+                  Width="6"
+                  Background="#E5E7EB"
+                  HorizontalAlignment="Stretch"
+                  VerticalAlignment="Stretch" />
+
+    <Grid Grid.Column="2" RowDefinitions="*,Auto">
+      <Border Grid.Row="0" Background="#F6F7FB" Padding="12">
+        <ScrollViewer x:Name="MessagesScroll"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Auto"
+                      Padding="0">
+          <Border Background="White"
+                  BorderBrush="#E5E7EB"
+                  BorderThickness="1"
+                  CornerRadius="8"
+                  Padding="24">
+            <ItemsControl ItemsSource="{Binding Messages}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <StackPanel Spacing="10" />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:DocumentChatMessage">
+                  <Grid>
+                    <Border IsVisible="{Binding IsUser}"
+                            Background="#3B82F6"
+                            CornerRadius="12"
+                            Padding="12,8"
+                            Margin="0,4"
+                            HorizontalAlignment="Right"
+                            MaxWidth="600">
+                      <TextBlock Text="{Binding Content}"
+                                 TextWrapping="Wrap"
+                                 Foreground="#FFFFFF" />
+                    </Border>
+                    <Border IsVisible="{Binding !IsUser}"
+                            Background="#F3F4F6"
+                            CornerRadius="12"
+                            Padding="12,8"
+                            Margin="0,4"
+                            HorizontalAlignment="Left"
+                            MaxWidth="600">
+                      <TextBlock Text="{Binding Content}"
+                                 TextWrapping="Wrap"
+                                 Foreground="#111827" />
+                    </Border>
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </Border>
+        </ScrollViewer>
+      </Border>
+
+      <Border Grid.Row="1"
+              Background="#F6F7FB"
+              Padding="12">
+        <StackPanel Spacing="8">
+          <Border Classes="chat-input-bar">
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10" VerticalAlignment="Center">
+              <Button x:Name="AttachButton"
+                      Grid.Column="0"
+                      Content="选择文件"
+                      Classes="chat-secondary"
+                      Height="40"
+                      Padding="14,10"
+                      Background="#F3F4F6"
+                      BorderThickness="0"
+                      ContextMenu="{StaticResource DocumentToolsMenu}" />
+              <TextBox x:Name="InputBox"
+                       Grid.Column="1"
+                       Classes="chat-input-flat"
+                       AcceptsReturn="True"
+                       MinHeight="40"
+                       MaxHeight="120"
+                       TextWrapping="Wrap"
+                       Text="{Binding InputText, Mode=TwoWay}"
+                       PlaceholderText="输入消息（可粘贴/复制）" />
+              <Button x:Name="SendButton"
+                      Grid.Column="2"
+                      Content="发送"
+                      Classes="chat-primary"
+                      Height="40"
+                      Padding="16,10" />
+            </Grid>
+          </Border>
+          <Border x:Name="AttachmentContainer"
+                  Background="White"
+                  BorderBrush="#E5E7EB"
+                  BorderThickness="1"
+                  Padding="10"
+                  CornerRadius="12"
+                  IsVisible="False">
+            <StackPanel Spacing="8">
+              <Grid ColumnDefinitions="*,Auto,Auto" VerticalAlignment="Center">
+                <TextBlock x:Name="AttachmentHeaderText"
+                           Foreground="#111827"
+                           TextWrapping="Wrap"
+                           Text="上传文件" />
+                <Button x:Name="AttachmentToggleButton"
+                        Grid.Column="1"
+                        Margin="10,0,0,0"
+                        Content="展开"
+                        Classes="chat-secondary" />
+                <Button x:Name="ClearAttachmentButton"
+                        Grid.Column="2"
+                        Margin="10,0,0,0"
+                        Content="全部删除"
+                        Classes="chat-secondary" />
+              </Grid>
+              <ScrollViewer VerticalScrollBarVisibility="Auto"
+                            HorizontalScrollBarVisibility="Disabled"
+                            MaxHeight="100">
+                <StackPanel x:Name="AttachmentListPanel" Spacing="6" />
+              </ScrollViewer>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </Border>
+    </Grid>
+  </Grid>
+</UserControl>

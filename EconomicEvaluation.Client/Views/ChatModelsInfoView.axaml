@@ -1,0 +1,550 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:EconomicEvaluation.Client.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="700" d:DesignHeight="1800"
+             x:Class="EconomicEvaluation.Client.ChatModelsInfoView"
+             x:DataType="vm:ChatModelsInfoModel">
+
+    <UserControl.Styles>
+        <Style Selector="ComboBox.popupfix /template/ Popup#PART_Popup">
+            <Setter Property="PlacementTarget" Value="{Binding RelativeSource={RelativeSource TemplatedParent}}" />
+            <Setter Property="InheritsTransform" Value="True" />
+        </Style>
+    </UserControl.Styles>
+  
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <Color x:Key="Bg">#F1F5F9</Color>
+                    <Color x:Key="Surface">#FFFFFFFF</Color>
+                    <Color x:Key="SurfaceAlt">#F8FAFC</Color>
+                    <Color x:Key="SurfaceHover">#F1F5F9</Color>
+                    <Color x:Key="Border">#E2E8F0</Color>
+                    <Color x:Key="BorderFocused">#3B82F6</Color>
+                    <Color x:Key="Text">#1E293B</Color>
+                    <Color x:Key="TextSecondary">#64748B</Color>
+                    <Color x:Key="TextMuted">#94A3B8</Color>
+                    <Color x:Key="Primary">#3B82F6</Color>
+                    <Color x:Key="PrimaryHover">#2563EB</Color>
+                    <Color x:Key="PrimaryPressed">#1D4ED8</Color>
+                    <Color x:Key="PrimarySoft">#EFF6FF</Color>
+                    <Color x:Key="Success">#10B981</Color>
+                    <Color x:Key="SuccessSoft">#D1FAE5</Color>
+                    <Color x:Key="Error">#EF4444</Color>
+                    <Color x:Key="ErrorSoft">#FEE2E2</Color>
+                    <Color x:Key="Warning">#F59E0B</Color>
+                    <Color x:Key="WarningSoft">#FEF3C7</Color>
+                    <Color x:Key="Shadow">#0F172A15</Color>
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <Color x:Key="Bg">#0F172A</Color>
+                    <Color x:Key="Surface">#1E293B</Color>
+                    <Color x:Key="SurfaceAlt">#334155</Color>
+                    <Color x:Key="SurfaceHover">#475569</Color>
+                    <Color x:Key="Border">#475569</Color>
+                    <Color x:Key="BorderFocused">#60A5FA</Color>
+                    <Color x:Key="Text">#F1F5F9</Color>
+                    <Color x:Key="TextSecondary">#94A3B8</Color>
+                    <Color x:Key="TextMuted">#64748B</Color>
+                    <Color x:Key="Primary">#3B82F6</Color>
+                    <Color x:Key="PrimaryHover">#60A5FA</Color>
+                    <Color x:Key="PrimaryPressed">#2563EB</Color>
+                    <Color x:Key="PrimarySoft">#1E40AF</Color>
+                    <Color x:Key="Success">#34D399</Color>
+                    <Color x:Key="SuccessSoft">#065F46</Color>
+                    <Color x:Key="Error">#F87171</Color>
+                    <Color x:Key="ErrorSoft">#7F1D1D</Color>
+                    <Color x:Key="Warning">#FBBF24</Color>
+                    <Color x:Key="WarningSoft">#78350F</Color>
+                    <Color x:Key="Shadow">#00000040</Color>
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+
+            <SolidColorBrush x:Key="BgBrush" Color="{DynamicResource Bg}" />
+            <SolidColorBrush x:Key="SurfaceBrush" Color="{DynamicResource Surface}" />
+            <SolidColorBrush x:Key="SurfaceAltBrush" Color="{DynamicResource SurfaceAlt}" />
+            <SolidColorBrush x:Key="SurfaceHoverBrush" Color="{DynamicResource SurfaceHover}" />
+            <SolidColorBrush x:Key="BorderBrush" Color="{DynamicResource Border}" />
+            <SolidColorBrush x:Key="BorderFocusedBrush" Color="{DynamicResource BorderFocused}" />
+            <SolidColorBrush x:Key="TextBrush" Color="{DynamicResource Text}" />
+            <SolidColorBrush x:Key="TextSecondaryBrush" Color="{DynamicResource TextSecondary}" />
+            <SolidColorBrush x:Key="TextMutedBrush" Color="{DynamicResource TextMuted}" />
+            <SolidColorBrush x:Key="PrimaryBrush" Color="{DynamicResource Primary}" />
+            <SolidColorBrush x:Key="PrimaryHoverBrush" Color="{DynamicResource PrimaryHover}" />
+            <SolidColorBrush x:Key="PrimaryPressedBrush" Color="{DynamicResource PrimaryPressed}" />
+            <SolidColorBrush x:Key="PrimarySoftBrush" Color="{DynamicResource PrimarySoft}" />
+            <SolidColorBrush x:Key="SuccessBrush" Color="{DynamicResource Success}" />
+            <SolidColorBrush x:Key="SuccessSoftBrush" Color="{DynamicResource SuccessSoft}" />
+            <SolidColorBrush x:Key="ErrorBrush" Color="{DynamicResource Error}" />
+            <SolidColorBrush x:Key="ErrorSoftBrush" Color="{DynamicResource ErrorSoft}" />
+            <SolidColorBrush x:Key="WarningBrush" Color="{DynamicResource Warning}" />
+            <SolidColorBrush x:Key="WarningSoftBrush" Color="{DynamicResource WarningSoft}" />
+            <SolidColorBrush x:Key="ShadowBrush" Color="{DynamicResource Shadow}" />
+
+            <DropShadowEffect x:Key="CardShadow" 
+                              BlurRadius="8" 
+                              Opacity="0.5"
+                              OffsetY="2" />
+            <DropShadowEffect x:Key="ButtonShadow" 
+                              BlurRadius="4" 
+                              Opacity="0.3"
+                              OffsetY="2" />
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid Background="{DynamicResource BgBrush}">
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled"
+                      Margin="0">
+            <Border Padding="24">
+                <StackPanel Spacing="24">
+                <!-- Header -->
+                <StackPanel Spacing="6">
+                    <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                        <Border Background="{DynamicResource PrimarySoftBrush}" 
+                                CornerRadius="10" 
+                                Padding="10">
+                            <Path Data="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z" 
+                                  Fill="{DynamicResource PrimaryBrush}" 
+                                  Width="24" Height="24" 
+                                  Stretch="Uniform" />
+                        </Border>
+                        <StackPanel>
+                            <TextBlock Text="大模型配置" 
+                                       FontSize="24" 
+                                       FontWeight="Normal"
+                                       Foreground="{DynamicResource TextBrush}" />
+                            <TextBlock Text="配置您的大模型服务，包括服务器配置和自定义配置" 
+                                       FontSize="14" 
+                                       Foreground="{DynamicResource TextSecondaryBrush}" />
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Current Model Info Card -->
+                <Border Background="{DynamicResource SurfaceBrush}"
+                        BorderBrush="{DynamicResource BorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="16"
+                        Padding="20"
+                        Effect="{StaticResource CardShadow}">
+                    <StackPanel Orientation="Horizontal" Spacing="14" VerticalAlignment="Center">
+                        <Border Background="{DynamicResource SuccessSoftBrush}"
+                                CornerRadius="10"
+                                Padding="8">
+                            <Path Data="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" 
+                                  Fill="{DynamicResource SuccessBrush}" 
+                                  Width="18" Height="18" 
+                                  Stretch="Uniform" />
+                        </Border>
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="当前使用" 
+                                       FontSize="12" 
+                                       FontWeight="Normal"
+                                       Foreground="{DynamicResource TextSecondaryBrush}" />
+                            <TextBlock Text="{Binding CurrentUsingText}" 
+                                       FontSize="14" 
+                                       FontWeight="Normal"
+                                       Foreground="{DynamicResource TextBrush}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Mode Selector（社区版无服务器配置，隐藏配置来源选择器） -->
+                <Border Background="{DynamicResource SurfaceBrush}"
+                        BorderBrush="{DynamicResource BorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="16"
+                        Padding="20"
+                        Effect="{StaticResource CardShadow}"
+                        IsVisible="{Binding IsServerModeAvailable}">
+                    <StackPanel Spacing="14">
+                        <TextBlock Text="配置来源" 
+                                   FontSize="14" 
+                                   FontWeight="Normal"
+                                   Foreground="{DynamicResource TextBrush}" />
+                        <Border Background="{DynamicResource SurfaceAltBrush}"
+                                CornerRadius="10"
+                                Padding="3">
+                            <Grid ColumnDefinitions="*, *">
+                                <Button x:Name="ModeServerBtn"
+                                        Grid.Column="0"
+                                        Content="服务器配置"
+                                        Height="40"
+                                        CornerRadius="8"
+                                        Background="Transparent"
+                                        Foreground="{DynamicResource TextSecondaryBrush}"
+                                        BorderThickness="0"
+                                        FontSize="14"
+                                        FontWeight="Normal"
+                                        HorizontalContentAlignment="Center"
+                                        VerticalContentAlignment="Center"
+                                        Click="ModeServerBtn_Click" />
+                                <Border Grid.Column="0" Grid.ColumnSpan="2"
+                                        Width="1" 
+                                        Background="{DynamicResource BorderBrush}"
+                                        HorizontalAlignment="Center" />
+                                <Button x:Name="ModeCustomBtn"
+                                        Grid.Column="1"
+                                        Content="自定义配置"
+                                        Height="40"
+                                        CornerRadius="8"
+                                        Background="Transparent"
+                                        Foreground="{DynamicResource TextSecondaryBrush}"
+                                        BorderThickness="0"
+                                        FontSize="14"
+                                        FontWeight="Normal"
+                                        HorizontalContentAlignment="Center"
+                                        VerticalContentAlignment="Center"
+                                        Click="ModeCustomBtn_Click" />
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                <!-- Configuration Panel -->
+                <Border Background="{DynamicResource SurfaceBrush}"
+                        BorderBrush="{DynamicResource BorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="16"
+                        Padding="24"
+                        Effect="{StaticResource CardShadow}">
+                    <StackPanel Spacing="24">
+                        <!-- Server Configuration -->
+                        <StackPanel x:Name="ServerPanel" IsVisible="{Binding IsServerPanelVisible}" Spacing="16">
+                            <StackPanel Spacing="4">
+                                <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                                    <Border Background="{DynamicResource SurfaceAltBrush}"
+                                            CornerRadius="8"
+                                            Padding="8">
+                                        <Path Data="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14z" 
+                                              Fill="{DynamicResource PrimaryBrush}" 
+                                              Width="18" Height="18" 
+                                              Stretch="Uniform" />
+                                    </Border>
+                                    <TextBlock Text="服务器配置" 
+                                               FontSize="16" 
+                                               FontWeight="Normal"
+                                               Foreground="{DynamicResource TextBrush}" 
+                                               VerticalAlignment="Center"/>
+                                </StackPanel>
+                                <TextBlock Text="从服务器获取可用的模型配置" 
+                                           FontSize="13" 
+                                           Foreground="{DynamicResource TextSecondaryBrush}" 
+                                           Margin="26,0,0,0" />
+                            </StackPanel>
+
+                            <StackPanel Spacing="14">
+                                <Grid ColumnDefinitions="60, *" ColumnSpacing="12">
+                                    <Button Content="刷新"
+                                            Grid.Column="0"
+                                            Height="42"
+                                            CornerRadius="10"
+                                            Background="{DynamicResource SurfaceAltBrush}"
+                                            Foreground="{DynamicResource TextBrush}"
+                                            BorderBrush="{DynamicResource BorderBrush}"
+                                            BorderThickness="1"
+                                            FontSize="14"
+                                            FontWeight="Normal"
+                                            HorizontalContentAlignment="Center"
+                                            VerticalContentAlignment="Center"
+                                            Click="RefreshBtn_Click">
+                                    </Button>
+                                    <ComboBox ItemsSource="{Binding ServerConfigs}"
+                                              Grid.Column="1"
+                                              SelectedItem="{Binding SelectedServerConfig}"
+                                              DisplayMemberBinding="{Binding ServiceName}"
+                                              Height="42"
+                                              CornerRadius="10"
+                                              BorderBrush="{DynamicResource BorderBrush}"
+                                              BorderThickness="1"
+                                              Background="{DynamicResource SurfaceAltBrush}"
+                                              Foreground="{DynamicResource TextBrush}"
+                                              Padding="5,0"
+                                              FontSize="14"
+                                              SelectionChanged="ServerCombo_SelectionChanged"
+                                              HorizontalAlignment="Left"/>
+                                </Grid>
+                                
+                                <Border Background="{DynamicResource SurfaceAltBrush}"
+                                        CornerRadius="10"
+                                        IsVisible="{Binding SelectedServerConfig, Converter={x:Static ObjectConverters.IsNotNull}}">
+                                    <StackPanel Spacing="4">
+                                        <TextBlock Text="{Binding ServerDetail}" 
+                                                   Foreground="{DynamicResource TextSecondaryBrush}" 
+                                                   TextWrapping="Wrap"
+                                                   FontSize="13" />
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!-- Custom Configuration -->
+                        <StackPanel x:Name="CustomPanel" IsVisible="{Binding IsCustomPanelVisible}" Spacing="16">
+                            <StackPanel Spacing="4">
+                                <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                                    <Border Background="{DynamicResource SurfaceAltBrush}"
+                                            CornerRadius="8"
+                                            Padding="8">
+                                        <Path Data="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z" 
+                                              Fill="{DynamicResource PrimaryBrush}" 
+                                              Width="18" Height="18" 
+                                              Stretch="Uniform" />
+                                    </Border>
+                                    <TextBlock Text="自定义配置" 
+                                               FontSize="16" 
+                                               FontWeight="Normal"
+                                               Foreground="{DynamicResource TextBrush}" 
+                                               VerticalAlignment="Center"/>
+                                </StackPanel>
+                                <TextBlock Text="手动配置您的大模型服务" 
+                                           FontSize="13" 
+                                           Foreground="{DynamicResource TextSecondaryBrush}" 
+                                           Margin="26,0,0,0" />
+                            </StackPanel>
+
+                            <StackPanel Spacing="16">
+                                <!-- Provider Selector -->
+                                <StackPanel Spacing="6">
+                                    <TextBlock Text="服务提供商" 
+                                               FontSize="14" 
+                                               FontWeight="Normal"
+                                               Foreground="{DynamicResource TextBrush}" />
+                                    <ComboBox ItemsSource="{Binding ProviderOptions}"
+                                              SelectedIndex="{Binding SelectedProviderIndex}"
+                                              Height="42"
+                                              CornerRadius="10"
+                                              BorderBrush="{DynamicResource BorderBrush}"
+                                              BorderThickness="1"
+                                              Background="{DynamicResource SurfaceAltBrush}"
+                                              Foreground="{DynamicResource TextBrush}"
+                                              Padding="14,0"
+                                              FontSize="14"
+                                              SelectionChanged="ProviderCombo_SelectionChanged" />
+                                </StackPanel>
+
+                                <!-- Provider Hint -->
+                                <Border Background="{DynamicResource WarningSoftBrush}"
+                                        CornerRadius="10"
+                                        Padding="14"
+                                        IsVisible="{Binding ProviderHint, Converter={x:Static ObjectConverters.IsNotNull}}">
+                                    <TextBlock Text="{Binding ProviderHint}" 
+                                               Foreground="{DynamicResource TextSecondaryBrush}" 
+                                               FontSize="13"
+                                               TextWrapping="Wrap"
+                                               LineHeight="20" />
+                                </Border>
+
+                                <!-- Base URL -->
+                                <StackPanel Spacing="6">
+                                    <TextBlock Text="Base URL" 
+                                               FontSize="14" 
+                                               FontWeight="Normal"
+                                               Foreground="{DynamicResource TextBrush}" />
+                                    <TextBox Text="{Binding CustomBaseUrl}"
+                                             PlaceholderText="例如：https://api.deepseek.com 或 http://localhost:11434"
+                                             Height="46"
+                                             CornerRadius="10"
+                                             BorderBrush="{DynamicResource BorderBrush}"
+                                             BorderThickness="1"
+                                             Background="{DynamicResource SurfaceAltBrush}"
+                                             Foreground="{DynamicResource TextBrush}"
+                                             Padding="14"
+                                             FontSize="14" />
+                                </StackPanel>
+
+                                <!-- Model Name -->
+                                <StackPanel Spacing="6" IsVisible="{Binding IsCustomModelVisible}">
+                                    <TextBlock Text="模型名称" 
+                                               FontSize="14" 
+                                               FontWeight="Normal"
+                                               Foreground="{DynamicResource TextBrush}" />
+                                    <TextBox Text="{Binding CustomModel}"
+                                             PlaceholderText="例如：deepseek-chat、qwen-plus、llama3"
+                                             Height="46"
+                                             CornerRadius="10"
+                                             BorderBrush="{DynamicResource BorderBrush}"
+                                             BorderThickness="1"
+                                             Background="{DynamicResource SurfaceAltBrush}"
+                                             Foreground="{DynamicResource TextBrush}"
+                                             Padding="14"
+                                             FontSize="14" />
+                                </StackPanel>
+
+                                <!-- API Key -->
+                                <StackPanel Spacing="6" IsVisible="{Binding IsCustomApiKeyVisible}">
+                                    <TextBlock Text="API Key" 
+                                               FontSize="14" 
+                                               FontWeight="Normal"
+                                               Foreground="{DynamicResource TextBrush}" />
+                                    <TextBox Text="{Binding CustomApiKey}"
+                                             PlaceholderText="输入您的 API Key"
+                                             PasswordChar="•"
+                                             Height="46"
+                                             CornerRadius="10"
+                                             BorderBrush="{DynamicResource BorderBrush}"
+                                             BorderThickness="1"
+                                             Background="{DynamicResource SurfaceAltBrush}"
+                                             Foreground="{DynamicResource TextBrush}"
+                                             Padding="14"
+                                             FontSize="14" />
+                                </StackPanel>
+
+                                <!-- Dify Fields -->
+                                <StackPanel Spacing="16" IsVisible="{Binding IsDifyUserVisible}">
+                                    <StackPanel Spacing="6">
+                                        <TextBlock Text="Dify 用户（可选）" 
+                                                   FontSize="14" 
+                                                   FontWeight="Normal"
+                                                   Foreground="{DynamicResource TextBrush}" />
+                                        <TextBox Text="{Binding DifyUser}"
+                                                 PlaceholderText="用户标识"
+                                                 Height="46"
+                                                 CornerRadius="10"
+                                                 BorderBrush="{DynamicResource BorderBrush}"
+                                                 BorderThickness="1"
+                                                 Background="{DynamicResource SurfaceAltBrush}"
+                                                 Foreground="{DynamicResource TextBrush}"
+                                                 Padding="14"
+                                                 FontSize="14" />
+                                    </StackPanel>
+
+                                    <StackPanel Spacing="6" IsVisible="{Binding IsDifyConversationIdVisible}">
+                                        <TextBlock Text="会话 ID（可选）" 
+                                                   FontSize="14" 
+                                                   FontWeight="Normal"
+                                                   Foreground="{DynamicResource TextBrush}" />
+                                        <TextBox Text="{Binding DifyConversationId}"
+                                                 PlaceholderText="会话标识"
+                                                 Height="46"
+                                                 CornerRadius="10"
+                                                 BorderBrush="{DynamicResource BorderBrush}"
+                                                 BorderThickness="1"
+                                                 Background="{DynamicResource SurfaceAltBrush}"
+                                                 Foreground="{DynamicResource TextBrush}"
+                                                 Padding="14"
+                                                 FontSize="14" />
+                                    </StackPanel>
+
+                                    <StackPanel Spacing="6" IsVisible="{Binding IsDifyWorkflowInputKeyVisible}">
+                                        <TextBlock Text="工作流输入字段名" 
+                                                   FontSize="14" 
+                                                   FontWeight="Normal"
+                                                   Foreground="{DynamicResource TextBrush}" />
+                                        <TextBox Text="{Binding DifyWorkflowInputKey}"
+                                                 PlaceholderText="默认：query"
+                                                 Height="46"
+                                                 CornerRadius="10"
+                                                 BorderBrush="{DynamicResource BorderBrush}"
+                                                 BorderThickness="1"
+                                                 Background="{DynamicResource SurfaceAltBrush}"
+                                                 Foreground="{DynamicResource TextBrush}"
+                                                 Padding="14"
+                                                 FontSize="14" />
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <!-- Tools Section -->
+                                <Border IsVisible="{Binding IsWebSearchVisible}">
+                                    <Border Background="{DynamicResource SurfaceAltBrush}"
+                                            CornerRadius="10"
+                                            Padding="14">
+                                        <StackPanel Spacing="10">
+                                            <TextBlock Text="可选工具" 
+                                                       FontSize="14" 
+                                                       FontWeight="Normal"
+                                                       Foreground="{DynamicResource TextBrush}" />
+                                            <CheckBox Content="启用 Web 搜索（由模型服务端提供）"
+                                                      IsChecked="{Binding EnableWebSearch}"
+                                                      Foreground="{DynamicResource TextSecondaryBrush}"
+                                                      FontSize="13" 
+                                                      Padding="4,0" />
+                                        </StackPanel>
+                                    </Border>
+                                </Border>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!-- Divider -->
+                        <Border Height="1" Background="{DynamicResource BorderBrush}" Margin="0,8" />
+
+                        <!-- Action Buttons -->
+                        <StackPanel Spacing="14">
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <Button Content="测试连接"
+                                        Height="44"
+                                        MinWidth="140"
+                                        CornerRadius="10"
+                                        Background="{DynamicResource SurfaceAltBrush}"
+                                        Foreground="{DynamicResource TextBrush}"
+                                        BorderBrush="{DynamicResource BorderBrush}"
+                                        BorderThickness="1"
+                                        FontSize="14"
+                                        FontWeight="Normal"
+                                        HorizontalContentAlignment="Center"
+                                        VerticalContentAlignment="Center"
+                                        IsEnabled="{Binding IsNotTestingConnection}"
+                                        Click="TestConnectionBtn_Click">
+                                </Button>
+                                <Button Content="保存配置"
+                                        Height="44"
+                                        MinWidth="140"
+                                        CornerRadius="10"
+                                        Background="{DynamicResource PrimaryBrush}"
+                                        Foreground="White"
+                                        BorderThickness="0"
+                                        FontSize="14"
+                                        FontWeight="Normal"
+                                        HorizontalContentAlignment="Center"
+                                        VerticalContentAlignment="Center"
+                                        Effect="{StaticResource ButtonShadow}"
+                                        Click="SaveBtn_Click">
+                                </Button>
+                            </StackPanel>
+
+                            <!-- Status Messages -->
+                            <StackPanel Spacing="8">
+                                <!-- Test Result -->
+                                <Border x:Name="TestResultBorder"
+                                        Background="Transparent"
+                                        CornerRadius="10"
+                                        Padding="14"
+                                        IsVisible="{Binding TestResult, Converter={x:Static ObjectConverters.IsNotNull}}">
+                                    <StackPanel Orientation="Horizontal" Spacing="10">
+                                        <Border CornerRadius="50"
+                                                Width="20" Height="20"
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center">
+                                            <Path x:Name="TestResultIcon"
+                                                  Width="12" Height="12"
+                                                  Stretch="Uniform"
+                                                  HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center" />
+                                        </Border>
+                                        <TextBlock x:Name="TestResultText"
+                                                   Text="{Binding TestResult}" 
+                                                   TextWrapping="Wrap"
+                                                   FontSize="13"
+                                                   LineHeight="20" />
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Status Message -->
+                                <Border IsVisible="{Binding StatusText, Converter={x:Static ObjectConverters.IsNotNull}}">
+                                    <TextBlock Text="{Binding StatusText}" 
+                                               Foreground="{DynamicResource TextSecondaryBrush}" 
+                                               FontSize="12"
+                                               TextWrapping="Wrap"
+                                               LineHeight="18" />
+                                </Border>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+            </Border>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

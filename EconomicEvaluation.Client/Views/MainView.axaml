@@ -1,0 +1,224 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:EconomicEvaluation.Client.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="550"
+             x:Class="EconomicEvaluation.Client.Views.MainView"
+             x:DataType="vm:MainViewModel">
+  <Design.DataContext>
+    <!-- This only sets the DataContext for the previewer in an IDE,
+         to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+    <vm:MainViewModel />
+  </Design.DataContext>
+
+   <UserControl.Resources>
+  <ResourceDictionary>
+    <ResourceDictionary.ThemeDictionaries>
+      <ResourceDictionary x:Key="Light">
+        <Color x:Key="LoginBg">#F5F7FB</Color>
+        <Color x:Key="LoginCard">#FFFFFFFF</Color>
+        <Color x:Key="LoginText">#111827</Color>
+        <Color x:Key="LoginSubText">#6B7280</Color>
+        <Color x:Key="LoginAccent">#2563EB</Color>
+        <Color x:Key="LoginAccentSoft">#332563EB</Color>
+        <Color x:Key="LoginBorder">#16000000</Color>
+        <Color x:Key="LoginDangerBg">#16DC2626</Color>
+        <Color x:Key="LoginDangerText">#B91C1C</Color>
+        <Color x:Key="LoginInfoBg">#1610B981</Color>
+        <Color x:Key="LoginInfoText">#065F46</Color>
+        <Color x:Key="LoginShadow">#22000000</Color>
+      </ResourceDictionary>
+
+      <ResourceDictionary x:Key="Dark">
+        <Color x:Key="LoginBg">#0B1220</Color>
+        <Color x:Key="LoginCard">#121A2A</Color>
+        <Color x:Key="LoginText">#E5E7EB</Color>
+        <Color x:Key="LoginSubText">#9CA3AF</Color>
+        <Color x:Key="LoginAccent">#60A5FA</Color>
+        <Color x:Key="LoginAccentSoft">#3360A5FA</Color>
+        <Color x:Key="LoginBorder">#22FFFFFF</Color>
+        <Color x:Key="LoginDangerBg">#22F87171</Color>
+        <Color x:Key="LoginDangerText">#FCA5A5</Color>
+        <Color x:Key="LoginInfoBg">#2210B981</Color>
+        <Color x:Key="LoginInfoText">#6EE7B7</Color>
+        <Color x:Key="LoginShadow">#3A000000</Color>
+      </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <SolidColorBrush x:Key="LoginBackgroundBrush" Color="{DynamicResource LoginBg}" />
+    <SolidColorBrush x:Key="LoginCardBrush" Color="{DynamicResource LoginCard}" />
+    <SolidColorBrush x:Key="LoginTextBrush" Color="{DynamicResource LoginText}" />
+    <SolidColorBrush x:Key="LoginSubTextBrush" Color="{DynamicResource LoginSubText}" />
+    <SolidColorBrush x:Key="LoginAccentBrush" Color="{DynamicResource LoginAccent}" />
+    <SolidColorBrush x:Key="LoginAccentSoftBrush" Color="{DynamicResource LoginAccentSoft}" />
+    <SolidColorBrush x:Key="LoginBorderBrush" Color="{DynamicResource LoginBorder}" />
+    <SolidColorBrush x:Key="LoginDangerBackgroundBrush" Color="{DynamicResource LoginDangerBg}" />
+    <SolidColorBrush x:Key="LoginDangerTextBrush" Color="{DynamicResource LoginDangerText}" />
+    <SolidColorBrush x:Key="LoginInfoBackgroundBrush" Color="{DynamicResource LoginInfoBg}" />
+    <SolidColorBrush x:Key="LoginInfoTextBrush" Color="{DynamicResource LoginInfoText}" />
+  </ResourceDictionary>
+</UserControl.Resources>
+
+<UserControl.Styles>
+  <Style Selector="TextBox.login-field">
+    <Setter Property="Height" Value="40" />
+    <Setter Property="Margin" Value="0,0,0,12" />
+  </Style>
+
+  <Style Selector="Button.primary">
+    <Setter Property="Height" Value="42" />
+    <Setter Property="CornerRadius" Value="10" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+
+  <Style Selector="Button.link">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="0" />
+  </Style>
+</UserControl.Styles>
+
+<Grid Background="{DynamicResource LoginBackgroundBrush}">
+  <Ellipse Width="620"
+           Height="620"
+           Fill="{DynamicResource LoginAccentSoftBrush}"
+           HorizontalAlignment="Left"
+           VerticalAlignment="Top"
+           Margin="-240,-280,0,0"
+           IsHitTestVisible="False" />
+
+  <Ellipse Width="780"
+           Height="780"
+           Fill="{DynamicResource LoginAccentSoftBrush}"
+           HorizontalAlignment="Right"
+           VerticalAlignment="Bottom"
+           Margin="0,0,-340,-380"
+           IsHitTestVisible="False" />
+
+  <Border Width="440"
+          MaxWidth="520"
+          Padding="28"
+          CornerRadius="16"
+          Background="{DynamicResource LoginCardBrush}"
+          BorderBrush="{DynamicResource LoginBorderBrush}"
+          BorderThickness="1"
+          HorizontalAlignment="Center"
+          VerticalAlignment="Center"
+          Margin="24"
+          BoxShadow="0 16 48 0 #22000000">
+    <StackPanel Spacing="14">
+      <StackPanel Spacing="10">
+        <StackPanel Orientation="Horizontal" Spacing="12">
+          <Border Width="44"
+                  Height="44"
+                  CornerRadius="14"
+                  Background="{DynamicResource LoginAccentBrush}">
+            <TextBlock Text="EM"
+                       FontSize="16"
+                       FontWeight="Normal"
+                       Foreground="White"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center" />
+          </Border>
+
+          <StackPanel Spacing="2">
+            <TextBlock Text="经济评价系统"
+                       FontSize="16"
+                       FontWeight="Normal"
+                       Foreground="{DynamicResource LoginTextBrush}" />
+            <TextBlock Text="用户账号登录"
+                       FontSize="12"
+                       Foreground="{DynamicResource LoginSubTextBrush}" />
+          </StackPanel>
+        </StackPanel>
+
+        <TextBlock Text="请使用你的账号信息登录以继续。"
+                   FontSize="12"
+                   Foreground="{DynamicResource LoginSubTextBrush}" />
+      </StackPanel>
+
+      <TextBox Classes="login-field"
+               PlaceholderText ="用户名 / 邮箱"
+               Text="{Binding Username, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+               IsEnabled="{Binding IsNotBusy}" />
+
+      <TextBox Classes="login-field"
+               PlaceholderText="密码"
+               PasswordChar="*"
+               Text="{Binding Password, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+               IsEnabled="{Binding IsNotBusy}" />
+
+      <Grid ColumnDefinitions="Auto,*" Margin="0,0,0,6">
+        <CheckBox Content="自动登录"
+				  Grid.Column="0"
+                  IsChecked="{Binding RememberMe, Mode=TwoWay}"
+                  VerticalAlignment="Center"
+                  IsEnabled="{Binding IsNotBusy}" />
+
+        <Button Classes="link"
+                Grid.Column="1"
+                Command="{Binding ForgotPassword}"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Center">
+          <TextBlock Text="忘记密码？"
+                     FontSize="12"
+                     Foreground="{DynamicResource LoginAccentBrush}" />
+        </Button>
+      </Grid>
+
+      <Border Background="{DynamicResource LoginDangerBackgroundBrush}"
+              CornerRadius="10"
+              Padding="12,10"
+              IsVisible="{Binding HasError}">
+        <TextBlock Text="{Binding ErrorMessage}"
+                   FontSize="12"
+                   Foreground="{DynamicResource LoginDangerTextBrush}"
+                   TextWrapping="Wrap" />
+      </Border>
+
+      <Border Background="{DynamicResource LoginInfoBackgroundBrush}"
+              CornerRadius="10"
+              Padding="12,10"
+              IsVisible="{Binding HasInfo}">
+        <TextBlock Text="{Binding InfoMessage}"
+                   FontSize="12"
+                   Foreground="{DynamicResource LoginInfoTextBrush}"
+                   TextWrapping="Wrap" />
+      </Border>
+
+      <Button Classes="primary"
+              Command="{Binding SignIn}"
+              Height="30">
+        <TextBlock Text="登录" />
+      </Button>
+
+      <Button Command="{Binding OfflineCommunity}"
+              Height="30"
+              HorizontalAlignment="Center"
+              Background="Transparent"
+              BorderThickness="0"
+              IsVisible="{Binding CanOfflineCommunityVisible}">
+        <TextBlock Text="以社区版离线体验（无需登录）"
+                   FontSize="12"
+                   Foreground="{DynamicResource LoginAccentBrush}" />
+      </Button>
+
+      <ProgressBar Height="4"
+                   IsIndeterminate="True"
+                   IsVisible="{Binding IsBusy}"
+                   Margin="0,6,0,0" />
+
+      <TextBlock Text="{Binding ServerAddressText}"
+                 FontSize="11"
+                 Foreground="{DynamicResource LoginSubTextBrush}"
+                 TextWrapping="Wrap" />
+
+      <TextBlock Text="登录即表示你同意服务条款与隐私政策。"
+                 FontSize="11"
+                 Foreground="{DynamicResource LoginSubTextBrush}"
+                 TextWrapping="Wrap" />
+    </StackPanel>
+  </Border>
+</Grid>
+</UserControl>

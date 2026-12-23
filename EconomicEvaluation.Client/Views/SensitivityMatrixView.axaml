@@ -1,0 +1,76 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             mc:Ignorable="d"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             d:DesignWidth="900" d:DesignHeight="480"
+             x:Class="EconomicEvaluation.Client.Views.SensitivityMatrixView">
+
+  <Border Background="{DynamicResource MmSurfaceBrush}"
+          BorderBrush="{DynamicResource MmBorderBrush}"
+          BorderThickness="1"
+          CornerRadius="16"
+          Padding="20,18">
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+      </Grid.RowDefinitions>
+
+      <!-- 标题 + 指标切换 -->
+      <Grid Grid.Row="0" Margin="0,0,0,14">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <StackPanel Grid.Column="0" Spacing="3">
+          <TextBlock Text="效益 × 费用敏感性矩阵" FontSize="16" FontWeight="SemiBold" />
+          <TextBlock Text="行 = 效益变动幅度，列 = 费用变动幅度；单元格显示所选指标数值，颜色表示优劣"
+                     FontSize="12" Foreground="{DynamicResource MmSubTextBrush}" TextWrapping="Wrap" />
+        </StackPanel>
+        <Border Grid.Column="1"
+                Background="{DynamicResource MmSurfaceAltBrush}"
+                BorderBrush="{DynamicResource MmBorderBrush}"
+                BorderThickness="1"
+                CornerRadius="10"
+                Padding="3"
+                VerticalAlignment="Top">
+          <StackPanel Name="MetricTabs" Orientation="Horizontal" Spacing="2" />
+        </Border>
+      </Grid>
+
+      <!-- 当前指标 + 色阶图例 -->
+      <Grid Grid.Row="1" Margin="0,0,0,12">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+          <TextBlock Text="当前指标：" FontSize="13" Foreground="{DynamicResource MmSubTextBrush}" />
+          <TextBlock Name="MetricNameText" FontSize="13" FontWeight="SemiBold" />
+        </StackPanel>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+          <TextBlock Text="差" FontSize="12" Foreground="{DynamicResource MmSubTextBrush}" VerticalAlignment="Center" />
+          <Border Width="120" Height="10" CornerRadius="5" VerticalAlignment="Center">
+            <Border.Background>
+              <LinearGradientBrush StartPoint="0%,50%" EndPoint="100%,50%">
+                <GradientStop Color="#DC2626" Offset="0" />
+                <GradientStop Color="#FCA5A5" Offset="0.25" />
+                <GradientStop Color="#F3F4F6" Offset="0.5" />
+                <GradientStop Color="#86EFAC" Offset="0.75" />
+                <GradientStop Color="#16A34A" Offset="1" />
+              </LinearGradientBrush>
+            </Border.Background>
+          </Border>
+          <TextBlock Text="优" FontSize="12" Foreground="{DynamicResource MmSubTextBrush}" VerticalAlignment="Center" />
+        </StackPanel>
+      </Grid>
+
+      <!-- 矩阵 -->
+      <ScrollViewer Grid.Row="2" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+        <StackPanel Name="MatrixContainer" Spacing="0" />
+      </ScrollViewer>
+    </Grid>
+  </Border>
+</UserControl>

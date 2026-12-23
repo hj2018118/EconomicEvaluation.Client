@@ -1,0 +1,24 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:EconomicEvaluation.Client.ViewModels"
+             xmlns:views="clr-namespace:EconomicEvaluation.Client.Views"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="600"
+             x:Class="EconomicEvaluation.Client.Views.MarkdownRenderer"
+             x:DataType="vm:DocumentViewModel">
+  <UserControl.Resources>
+    <ContextMenu x:Key="RendererContextMenu">
+      <MenuItem Header="复制" Command="{Binding CopyCommand}" />
+      <MenuItem Header="发送到对话" Command="{Binding SendToChatCommand}" />
+    </ContextMenu>
+  </UserControl.Resources>
+
+  <Border Background="White" BorderBrush="#E5E7EB" BorderThickness="1" CornerRadius="8" Padding="16">
+    <ScrollViewer x:Name="ScrollViewer"
+                  VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Auto">
+      <StackPanel x:Name="ContentPanel" />
+    </ScrollViewer>
+  </Border>
+</UserControl>

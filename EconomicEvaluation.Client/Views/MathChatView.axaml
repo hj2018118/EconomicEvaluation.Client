@@ -1,0 +1,244 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:views="clr-namespace:EconomicEvaluation.Client.Views"
+             xmlns:vm="clr-namespace:EconomicEvaluation.Client.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="700"
+             x:Class="EconomicEvaluation.Client.MathChatView"
+             x:DataType="vm:MathChatPageViewModel">
+  <UserControl.Styles>
+    <Style Selector="Button.chat-primary">
+      <Setter Property="Background" Value="#3B82F6" />
+      <Setter Property="Foreground" Value="White" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="12,7" />
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="FontWeight" Value="600" />
+    </Style>
+    <Style Selector="Button.chat-secondary">
+      <Setter Property="Background" Value="White" />
+      <Setter Property="Foreground" Value="#111827" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="12,7" />
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="BorderBrush" Value="#E5E7EB" />
+      <Setter Property="BorderThickness" Value="1" />
+    </Style>
+    <Style Selector="Button.chat-secondary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#F3F4F6" />
+    </Style>
+    <Style Selector="Button.chat-primary">
+      <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Button.chat-secondary">
+      <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Button.chat-primary:disabled">
+      <Setter Property="Opacity" Value="0.5" />
+    </Style>
+    <Style Selector="Button.chat-secondary:disabled">
+      <Setter Property="Opacity" Value="0.5" />
+    </Style>
+    <!-- 轻量化入口按钮：用于输入框下方的辅助功能入口 -->
+    <Style Selector="Button.chat-tertiary">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="#6B7280" />
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="Padding" Value="10,5" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="BorderBrush" Value="#E5E7EB" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Button.chat-tertiary:hover:not(:disabled)">
+      <Setter Property="Background" Value="#F3F4F6" />
+      <Setter Property="Foreground" Value="#374151" />
+    </Style>
+    <Style Selector="Button.chat-copy-float">
+      <Setter Property="Background" Value="#F9FAFB" />
+      <Setter Property="BorderBrush" Value="#E5E7EB" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="Padding" Value="10,6" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Foreground" Value="#111827" />
+    </Style>
+    <Style Selector="TextBox.chat-input">
+      <Setter Property="Background" Value="White" />
+      <Setter Property="BorderBrush" Value="#E5E7EB" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="12" />
+      <Setter Property="Padding" Value="12,10" />
+      <Setter Property="Foreground" Value="#000000" />
+      <Setter Property="CaretBrush" Value="#000000" />
+    </Style>
+    <Style Selector="TextBox.chat-input:focus /template/ Border#border">
+      <Setter Property="BorderBrush" Value="#3B82F6" />
+      <Setter Property="BorderThickness" Value="1.5" />
+    </Style>
+    <Style Selector="TextBox.chat-input:disabled">
+      <Setter Property="Opacity" Value="0.6" />
+    </Style>
+    <Style Selector="TabItem">
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="Padding" Value="16,10" />
+    </Style>
+    <Style Selector="TabItem:selected">
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="Background" Value="#EBF5FF" />
+    </Style>
+  </UserControl.Styles>
+
+  <Grid RowDefinitions="Auto,*">
+    <!-- 标签页切换 -->
+    <Border Grid.Row="0" Background="#F3F4F6" Padding="8">
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <Button x:Name="WorkflowTabButton"
+                Content="工作流"
+                Classes="chat-primary"
+                Click="OnWorkflowTabClick" />
+        <Button x:Name="ChatTabButton"
+                Content="Chat"
+                Classes="chat-secondary"
+                Click="OnChatTabClick" />
+      </StackPanel>
+    </Border>
+
+    <!-- 工作流面板 -->
+    <Grid Grid.Row="1" x:Name="WorkflowPanel" IsVisible="True">
+      <!-- 工作流引导面板 -->
+      <views:WorkflowPanelView x:Name="WorkflowPanelView"
+                               IsVisible="True"
+                               Margin="8" />
+    </Grid>
+
+    <!-- Chat面板 -->
+    <Grid Grid.Row="1" x:Name="ChatPanel" ColumnDefinitions="*,6,*" IsVisible="False">
+      <Border Grid.Column="0" Background="#F6F7FB" Padding="12">
+        <Grid RowDefinitions="Auto,*">
+          <TextBlock Grid.Row="0"
+                     Text="计算表格生成结果（JSON）"
+                     Foreground="#111827"
+                     FontSize="14"
+                     FontWeight="Normal"
+                     Margin="12,12,12,10"/>
+          <ScrollViewer Grid.Row="1"
+                        VerticalScrollBarVisibility="Auto"
+                        HorizontalScrollBarVisibility="Auto"
+                        Padding="0">
+            <Border Background="White"
+                    BorderBrush="#E5E7EB"
+                    BorderThickness="1"
+                    BoxShadow="0 10 30 0 #14000000"
+                    Padding="8,8,24,24">
+              <ItemsControl ItemsSource="{Binding Table.Tables}">
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <StackPanel Spacing="24" />
+                  </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:TableViewModel">
+                    <views:TableControl DataContext="{Binding}" Margin="0,0,0,16" />
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </Border>
+          </ScrollViewer>
+        </Grid>
+      </Border>
+
+      <GridSplitter Grid.Column="1"
+                    Width="6"
+                    Background="#E5E7EB"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch" />
+
+      <Grid Grid.Column="2" RowDefinitions="*,Auto">
+        <Border Grid.Row="0" Background="#F6F7FB" Padding="12">
+          <ScrollViewer x:Name="MessagesScroll"
+                        VerticalScrollBarVisibility="Auto"
+                        HorizontalScrollBarVisibility="Disabled"
+                        Padding="0">
+            <Border Background="#EEF3FA"
+                    BorderBrush="#E5E7EB"
+                    BorderThickness="1"
+                    Padding="24">
+              <Grid>
+                <StackPanel x:Name="MessagesPanel" Spacing="10" />
+
+                <Border x:Name="CopyToast"
+                        IsVisible="False"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Bottom"
+                        Margin="0,0,6,6"
+                        Background="#D9ECFF"
+                        BorderBrush="#93C5FD"
+                        BorderThickness="1"
+                        CornerRadius="999"
+                        Padding="12,8">
+                  <TextBlock x:Name="CopyToastText" Text="已复制" Foreground="#000000" FontSize="12" />
+                </Border>
+              </Grid>
+            </Border>
+          </ScrollViewer>
+        </Border>
+
+        <Border Grid.Row="1"
+                Background="#F6F7FB"
+                Padding="12">
+          <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10" RowSpacing="8">
+            <Button x:Name="AttachButton" Grid.Row="0" Grid.Column="0" Content="选择文件" Classes="chat-secondary" />
+
+            <TextBox x:Name="InputBox"
+                     Grid.Row="0"
+                     Grid.Column="1"
+                     Classes="chat-input"
+                     AcceptsReturn="True"
+                     MinHeight="40"
+                     MaxHeight="120"
+                     TextWrapping="Wrap"
+                     PlaceholderText="输入消息（可粘贴/复制）" />
+
+            <Button x:Name="SendButton" Grid.Row="0" Grid.Column="2" Content="发送" Classes="chat-primary" />
+
+            <Border x:Name="AttachmentContainer"
+                    Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3"
+                    Background="White"
+                    BorderBrush="#E5E7EB"
+                    BorderThickness="1"
+                    Padding="10"
+                    CornerRadius="12"
+                    IsVisible="False">
+              <StackPanel Spacing="8">
+                <Grid ColumnDefinitions="*,Auto,Auto" VerticalAlignment="Center">
+                  <TextBlock x:Name="AttachmentHeaderText"
+                             Foreground="#111827"
+                             TextWrapping="Wrap"
+                             Text="上传文件" />
+                  <Button x:Name="AttachmentToggleButton"
+                          Grid.Column="1"
+                          Margin="10,0,0,0"
+                          Content="展开"
+                          Classes="chat-secondary" />
+                  <Button x:Name="ClearAttachmentButton"
+                          Grid.Column="2"
+                          Margin="10,0,0,0"
+                          Content="全部删除"
+                          Classes="chat-secondary" />
+                </Grid>
+                <ScrollViewer VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled"
+                              MaxHeight="100">
+                  <StackPanel x:Name="AttachmentListPanel" Spacing="6" />
+                </ScrollViewer>
+              </StackPanel>
+            </Border>
+          </Grid>
+        </Border>
+      </Grid>
+    </Grid>
+
+  </Grid>
+</UserControl>

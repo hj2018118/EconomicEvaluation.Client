@@ -1,0 +1,100 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:EconomicEvaluation.Client.ViewModels"
+             mc:Ignorable="d"
+             x:Class="EconomicEvaluation.Client.InterpolationFillDialogView"
+             x:DataType="vm:InterpolationFillDialogViewModel"
+             Width="380"
+             Height="380">
+  <Border Padding="24" Background="White">
+    <StackPanel Spacing="20">
+      <StackPanel Spacing="4">
+        <TextBlock Text="插值填充" FontSize="20" FontWeight="Normal" HorizontalAlignment="Center" Foreground="#1F2937" />
+        <TextBlock Text="根据起始年和结束年的值进行线性插值" FontSize="12" Foreground="#6B7280" HorizontalAlignment="Center" />
+      </StackPanel>
+
+      <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="16" ColumnSpacing="12">
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="起始值:" VerticalAlignment="Center" FontSize="14" Foreground="#374151" />
+        <TextBox Grid.Row="0" Grid.Column="1"
+                 x:Name="StartValueTextBox"
+                 Text="{Binding StartValue}"
+                 PlaceholderText="请输入起始值"
+                 MinHeight="40"
+                 FontSize="14"
+                 Padding="10"
+                 CornerRadius="8"
+                 BorderBrush="#E5E7EB"
+                 BorderThickness="1"
+                 Background="#FAFAFA" />
+
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="结束值:" VerticalAlignment="Center" FontSize="14" Foreground="#374151" />
+        <TextBox Grid.Row="1" Grid.Column="1"
+                 x:Name="EndValueTextBox"
+                 Text="{Binding EndValue}"
+                 PlaceholderText="请输入结束值"
+                 MinHeight="40"
+                 FontSize="14"
+                 Padding="10"
+                 CornerRadius="8"
+                 BorderBrush="#E5E7EB"
+                 BorderThickness="1"
+                 Background="#FAFAFA" />
+
+        <TextBlock Grid.Row="2" Grid.Column="0" Text="起始年:" VerticalAlignment="Center" FontSize="14" Foreground="#374151" />
+        <ComboBox Grid.Row="2" Grid.Column="1"
+                  ItemsSource="{Binding Years}"
+                  SelectedItem="{Binding StartYear}"
+                  MinHeight="40"
+                  FontSize="14"
+                  Padding="10"
+                  CornerRadius="8"
+                  BorderBrush="#E5E7EB"
+                  BorderThickness="1"
+                  Background="White" />
+
+        <TextBlock Grid.Row="3" Grid.Column="0" Text="结束年:" VerticalAlignment="Center" FontSize="14" Foreground="#374151" />
+        <ComboBox Grid.Row="3" Grid.Column="1"
+                  ItemsSource="{Binding Years}"
+                  SelectedItem="{Binding EndYear}"
+                  MinHeight="40"
+                  FontSize="14"
+                  Padding="10"
+                  CornerRadius="8"
+                  BorderBrush="#E5E7EB"
+                  BorderThickness="1"
+                  Background="White" />
+      </Grid>
+
+      <StackPanel Orientation="Horizontal" Spacing="16" HorizontalAlignment="Center" Margin="0,4,0,0">
+        <Button Content="取消"
+                Command="{Binding CancelCommand}"
+                MinWidth="100"
+                MinHeight="38"
+                FontSize="14"
+                CornerRadius="8"
+                Background="#F3F4F6"
+                Foreground="#374151"
+                BorderThickness="0"
+                HorizontalContentAlignment="Center" VerticalContentAlignment="Center" />
+        <Button Content="确认"
+                Command="{Binding ConfirmCommand}"
+                MinWidth="100"
+                MinHeight="38"
+                FontSize="14"
+                CornerRadius="8"
+                Background="#2563EB"
+                Foreground="White"
+                BorderThickness="0"
+                HorizontalContentAlignment="Center" VerticalContentAlignment="Center" />
+      </StackPanel>
+
+      <TextBlock Text="{Binding ErrorMessage}"
+                 FontSize="12"
+                 Foreground="#DC2626"
+                 HorizontalAlignment="Center"
+                 IsVisible="{Binding ShowError}" />
+    </StackPanel>
+  </Border>
+</UserControl>

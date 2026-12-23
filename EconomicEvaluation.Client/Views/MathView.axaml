@@ -1,0 +1,358 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:EconomicEvaluation.Client.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="500"
+             x:Class="EconomicEvaluation.Client.Views.MathView"
+             x:DataType="vm:MathViewModel">
+  
+    <UserControl.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <Color x:Key="MmBg">#F6F7FB</Color>
+          <Color x:Key="MmSurface">#FFFFFFFF</Color>
+          <Color x:Key="MmSurfaceAlt">#FFF3F4F6</Color>
+          <Color x:Key="MmBorder">#1A000000</Color>
+          <Color x:Key="MmText">#111827</Color>
+          <Color x:Key="MmSubText">#6B7280</Color>
+          <Color x:Key="MmAccent">#2563EB</Color>
+          <Color x:Key="MmAccentSoft">#1A2563EB</Color>
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+          <Color x:Key="MmBg">#0B1220</Color>
+          <Color x:Key="MmSurface">#121A2B</Color>
+          <Color x:Key="MmSurfaceAlt">#0F172A</Color>
+          <Color x:Key="MmBorder">#22FFFFFF</Color>
+          <Color x:Key="MmText">#E5E7EB</Color>
+          <Color x:Key="MmSubText">#9CA3AF</Color>
+          <Color x:Key="MmAccent">#60A5FA</Color>
+          <Color x:Key="MmAccentSoft">#1A60A5FA</Color>
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+
+      <SolidColorBrush x:Key="MmBgBrush" Color="{DynamicResource MmBg}" />
+      <SolidColorBrush x:Key="MmSurfaceBrush" Color="{DynamicResource MmSurface}" />
+      <SolidColorBrush x:Key="MmSurfaceAltBrush" Color="{DynamicResource MmSurfaceAlt}" />
+      <SolidColorBrush x:Key="MmBorderBrush" Color="{DynamicResource MmBorder}" />
+      <SolidColorBrush x:Key="MmTextBrush" Color="{DynamicResource MmText}" />
+      <SolidColorBrush x:Key="MmSubTextBrush" Color="{DynamicResource MmSubText}" />
+      <SolidColorBrush x:Key="MmAccentBrush" Color="{DynamicResource MmAccent}" />
+      <SolidColorBrush x:Key="MmAccentSoftBrush" Color="{DynamicResource MmAccentSoft}" />
+    </ResourceDictionary>
+  </UserControl.Resources>
+
+  <UserControl.Styles>
+    <Style Selector="ListBoxItem">
+      <Setter Property="Padding" Value="10,9" />
+      <Setter Property="CornerRadius" Value="12" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    </Style>
+    <Style Selector="ListBoxItem:pointerover">
+      <Setter Property="Background" Value="{DynamicResource MmSurfaceAltBrush}" />
+    </Style>
+    <Style Selector="ListBoxItem:selected">
+      <Setter Property="Background" Value="{DynamicResource MmAccentSoftBrush}" />
+    </Style>
+    <Style Selector="TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource MmTextBrush}" />
+    </Style>
+  </UserControl.Styles>
+
+  <Grid RowDefinitions="Auto * Auto" Background="{DynamicResource MmBgBrush}">
+    <Border Grid.Row="0"
+            Background="{DynamicResource MmSurfaceBrush}"
+            BorderBrush="{DynamicResource MmBorderBrush}"
+            BorderThickness="0,0,0,1">
+      <Grid Margin="16,10" ColumnDefinitions="Auto * Auto" ColumnSpacing="14">
+        <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+          <Border Width="36" Height="36" CornerRadius="12" Background="{DynamicResource MmAccentBrush}">
+            <TextBlock Text="E" Foreground="White" FontWeight="Normal" HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+          <StackPanel VerticalAlignment="Center" Spacing="1">
+            <TextBlock Text="经济评价系统" FontSize="16" FontWeight="Normal" />
+            <TextBlock Text="Workspace" FontSize="12" Foreground="{DynamicResource MmSubTextBrush}" />
+          </StackPanel>
+        </StackPanel>
+
+        <DockPanel Grid.Column="1" VerticalAlignment="Center" LastChildFill="True">
+          <Menu DockPanel.Dock="Left">
+            <MenuItem Header="文件">
+              <MenuItem Header="打开项目" Name="OpenProject" Click="MenuItem_OnClick" />
+              <MenuItem Header="新建项目" Name="NewProject" Click="MenuItem_OnClick" />
+            </MenuItem>
+            <MenuItem Header="模版" Name="TemplateMenu" IsVisible="False">
+              <MenuItem Header="公式模版" Name="FormulaPrompt" Click="MenuItem_OnClick" />
+              <MenuItem Header="文档模版" Name="WordPrompt" Click="MenuItem_OnClick" />
+            </MenuItem>
+            <MenuItem Header="导出">
+              <MenuItem Header="经济表" Name="EconomicTable" Click="MenuItem_OnClick" />
+              <MenuItem Header="经济指标表" Name="EconomicTargetTable" Click="MenuItem_OnClick" />
+              <MenuItem Header="敏感性分析表" Name="SensitivityAnalysisTable" Click="MenuItem_OnClick" />
+              <MenuItem Header="文档导出" Name="WordExport" Click="MenuItem_OnClick" />
+            </MenuItem>
+            <MenuItem Header="账户" Name="AccountMenu" SubmenuOpened="AccountMenu_OnSubmenuOpened">
+              <MenuItem Header="登录" Name="SignInMenuItem" Click="MenuItem_OnClick" />
+              <MenuItem Header="大模型配置" Name="LlmConfig" Click="MenuItem_OnClick" />
+              <MenuItem Header="帮助" Name="Help" Click="MenuItem_OnClick" />
+              <MenuItem Header="退出登录" Name="SignOutMenuItem" Click="MenuItem_OnClick" />
+            </MenuItem>
+          </Menu>
+        </DockPanel>
+
+        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center" HorizontalAlignment="Right">
+          <Border Background="{DynamicResource MmSurfaceAltBrush}" CornerRadius="999" Padding="12,6">
+            <TextBlock Name="projectNameInfo" Text="项目：未选择" Foreground="{DynamicResource MmTextBrush}" />
+          </Border>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <Grid Grid.Row="1" ColumnDefinitions="Auto *" Margin="8" ColumnSpacing="12">
+      <Border Grid.Column="0"
+              Name="NavPane"
+              Width="280"
+              Background="{DynamicResource MmSurfaceBrush}"
+              BorderBrush="{DynamicResource MmBorderBrush}"
+              BorderThickness="1"
+              CornerRadius="12"
+              BoxShadow="0 10 30 0 #14000000">
+        <DockPanel Margin="12" LastChildFill="True">
+          <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto *" ColumnSpacing="10" Margin="2,2,2,12">
+            <ToggleButton Name="NavToggle"
+                          Width="34"
+                          Height="34"
+                          Padding="6"
+                          IsChecked="True"
+                          IsCheckedChanged="NavToggle_OnIsCheckedChanged">
+              <Viewbox>
+                <Image Source="/Assets/ico/menu.ico" Width="18" Height="18" />
+              </Viewbox>
+            </ToggleButton>
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" IsVisible="{Binding #NavToggle.IsChecked}">
+              <TextBlock Text="导航" FontWeight="Normal" />
+              <TextBlock Text="模块与功能" FontSize="12" Foreground="{DynamicResource MmSubTextBrush}" />
+            </StackPanel>
+          </Grid>
+
+          <ScrollViewer VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Spacing="10">
+              <ListBox Name="NavList" SelectionMode="Single" SelectionChanged="NavList_OnSelectionChanged">
+                <ListBoxItem Name="NavChatItem" Tag="chat" ToolTip.Tip="Chat">
+                  <Grid ColumnDefinitions="24 *" ColumnSpacing="10">
+                    <Image Source="/Assets/ico/chat.png" Width="18" Height="18" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="1" Text="Chat" VerticalAlignment="Center" IsVisible="{Binding #NavToggle.IsChecked}" />
+                  </Grid>
+                </ListBoxItem>
+                <!-- Divider between Chat and other modules -->
+                <ListBoxItem Name="NavChatDivider" IsEnabled="False" IsHitTestVisible="False" Padding="0" Margin="0">
+                  <Border Height="1" Margin="8,6" Background="Black" Opacity="1" />
+                </ListBoxItem>
+                <ListBoxItem Tag="construction" ToolTip.Tip="投资成本">
+                  <Grid ColumnDefinitions="24 *" ColumnSpacing="10">
+                    <Image Source="/Assets/ico/建设费用.png" Width="18" Height="18" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="1" Text="投资成本" VerticalAlignment="Center" IsVisible="{Binding #NavToggle.IsChecked}" />
+                  </Grid>
+                </ListBoxItem>
+                <ListBoxItem Tag="cost" ToolTip.Tip="费用">
+                  <Grid ColumnDefinitions="24 *" ColumnSpacing="10">
+                    <Image Source="/Assets/ico/费用.png" Width="18" Height="18" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="1" Text="费用" VerticalAlignment="Center" IsVisible="{Binding #NavToggle.IsChecked}" />
+                  </Grid>
+                </ListBoxItem>
+                <ListBoxItem Tag="benefit" ToolTip.Tip="效益">
+                  <Grid ColumnDefinitions="24 *" ColumnSpacing="10">
+                    <Image Source="/Assets/ico/效益.png" Width="18" Height="18" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="1" Text="效益" VerticalAlignment="Center" IsVisible="{Binding #NavToggle.IsChecked}" />
+                  </Grid>
+                </ListBoxItem>
+                <ListBoxItem Tag="endform" ToolTip.Tip="成本、费用及效益表">
+                  <Grid ColumnDefinitions="24 *" ColumnSpacing="10">
+                    <Image Source="/Assets/ico/费用、效益表.png" Width="18" Height="18" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="1" Text="成本、费用及效益表" VerticalAlignment="Center" IsVisible="{Binding #NavToggle.IsChecked}" />
+                  </Grid>
+                </ListBoxItem>
+                  <!-- Divider between Chat and other modules -->
+                <ListBoxItem IsEnabled="False" IsHitTestVisible="False" Padding="0" Margin="0">
+                  <Border Height="1" Margin="8,6" Background="Black" Opacity="1" />
+                </ListBoxItem>
+                <ListBoxItem Tag="economics" ToolTip.Tip="经济表">
+                  <Grid ColumnDefinitions="24 *" ColumnSpacing="10">
+                    <Image Source="/Assets/ico/经济表.png" Width="18" Height="18" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="1" Text="经济表" VerticalAlignment="Center" IsVisible="{Binding #NavToggle.IsChecked}" />
+                  </Grid>
+                </ListBoxItem>
+                <ListBoxItem Tag="sensitivity" ToolTip.Tip="敏感性分析表">
+                  <Grid ColumnDefinitions="24 *" ColumnSpacing="10">
+                    <Image Source="/Assets/ico/敏感性分析.png" Width="18" Height="18" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="1" Text="敏感性分析表" VerticalAlignment="Center" IsVisible="{Binding #NavToggle.IsChecked}" />
+                  </Grid>
+                </ListBoxItem>
+                <!-- Divider between Chat and other modules -->
+                <ListBoxItem x:Name="NavDocumentationDivider" IsEnabled="False" IsHitTestVisible="False" Padding="0" Margin="0">
+                  <Border Height="1" Margin="8,6" Background="Black" Opacity="1" />
+                </ListBoxItem>
+                <ListBoxItem x:Name="NavDocumentationItem" Tag="documentation" ToolTip.Tip="文档">
+                  <Grid ColumnDefinitions="24 *" ColumnSpacing="10">
+                    <Image Source="/Assets/ico/文档.png" Width="18" Height="18" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="1" Text="文档" VerticalAlignment="Center" IsVisible="{Binding #NavToggle.IsChecked}" />
+                  </Grid>
+                </ListBoxItem>
+              </ListBox>
+            </StackPanel>
+          </ScrollViewer>
+        </DockPanel>
+      </Border>
+
+      <Border Grid.Column="1"
+              Background="{DynamicResource MmSurfaceBrush}"
+              BorderBrush="{DynamicResource MmBorderBrush}"
+              BorderThickness="1"
+              CornerRadius="12"
+              BoxShadow="0 10 30 0 #14000000">
+        <Grid RowDefinitions="Auto *">
+          <Border Grid.Row="0"
+                  BorderBrush="{DynamicResource MmBorderBrush}"
+                  BorderThickness="0,0,0,1"
+                  Padding="16,12">
+            <Grid ColumnDefinitions="* Auto" ColumnSpacing="12">
+              <StackPanel Spacing="2">
+                <TextBlock Name="WorkspaceTitle" Text="工作台" FontSize="16" FontWeight="Normal" />
+                <TextBlock Name="WorkspaceSubtitle" Text="项目总览 · 数据录入 · 报表导出" Foreground="{DynamicResource MmSubTextBrush}" FontSize="12" />
+              </StackPanel>
+            </Grid>
+          </Border>
+
+          <ContentControl Name="WorkspaceContent" Grid.Row="1" Margin="16">
+            <ContentControl.Content>
+              <StackPanel Spacing="14">
+                <Border Background="{DynamicResource MmSurfaceAltBrush}" CornerRadius="16" Padding="18">
+                  <Grid ColumnDefinitions="* Auto" ColumnSpacing="12">
+                    <StackPanel Spacing="6">
+                      <TextBlock Text="欢迎使用经济评价系统" FontSize="22" FontWeight="Normal" />
+                      <TextBlock Text="从左侧模块进入录入页，随后在顶部“导出”生成报表。" Foreground="{DynamicResource MmSubTextBrush}" TextWrapping="Wrap" />
+                    </StackPanel>
+                  </Grid>
+                </Border>
+
+                <Border Background="{DynamicResource MmSurfaceAltBrush}" CornerRadius="16" Padding="16">
+                  <StackPanel Spacing="10">
+                    <TextBlock Text="快速开始" FontWeight="Normal" />
+                    <StackPanel Spacing="6">
+                      <TextBlock Text="1. 打开或新建项目" Foreground="{DynamicResource MmSubTextBrush}" />
+                      <TextBlock Text="2. 录入：投资成本 / 费用 / 效益（或使用Chat功能）" Foreground="{DynamicResource MmSubTextBrush}" />
+                      <TextBlock Text="3. 汇总：成本、费用及效益表" Foreground="{DynamicResource MmSubTextBrush}" />
+                      <TextBlock Text="4. 生成：经济表 / 敏感性分析表" Foreground="{DynamicResource MmSubTextBrush}" />
+                      <TextBlock Text="5. 导出：在顶部“导出”菜单输出报表" Foreground="{DynamicResource MmSubTextBrush}" />
+                    </StackPanel>
+                  </StackPanel>
+                </Border>
+              </StackPanel>
+            </ContentControl.Content>
+          </ContentControl>
+        </Grid>
+      </Border>
+    </Grid>
+
+    <Canvas Grid.Row="2" Height="40">
+      <Border Height="40" Canvas.Left="0" Canvas.Right="0" Background="{DynamicResource MmSurfaceBrush}" BorderBrush="{DynamicResource MmBorderBrush}" BorderThickness="0,1,0,0" />
+      <Button Name="TokensStatusButton" Content="tokens详情" Canvas.Right="16" VerticalAlignment="Center" Click="TokensStatusButton_OnClick" />
+      
+      <Border Name="TokensDetailPanel"
+              Canvas.Right="8"
+              Canvas.Bottom="48"
+              Background="{DynamicResource MmSurfaceBrush}"
+              BorderBrush="{DynamicResource MmBorderBrush}"
+              BorderThickness="1"
+              CornerRadius="12"
+              Padding="20"
+              MinWidth="380"
+              BoxShadow="0 10 40 0 #20000000"
+              IsVisible="{Binding IsTokensPopupOpen}">
+      <StackPanel Spacing="16">
+        <Grid ColumnDefinitions="* Auto" ColumnSpacing="12">
+          <TextBlock Text="Token配额详情" FontSize="16" FontWeight="Normal" />
+          <Button Width="28" 
+                  Height="28"
+                  Padding="2"
+                  HorizontalAlignment="Right"
+                  Command="{Binding RefreshTokensCommand}"
+                  ToolTip.Tip="刷新tokens信息">
+            <Viewbox Width="16" Height="16">
+              <Path Data="M17.65 6.35C16.2 4.9 14.21 4 12 4V1L7 6l5 5V7c2.76 0 5 2.24 5 5 0 .64-.12 1.26-.35 1.83l1.51 1.51C18.78 14.4 19 13.22 19 12c0-2.21-.9-4.21-2.35-5.65zM12 17c-2.76 0-5-2.24-5-5 0-.64.12-1.26.35-1.83L5.84 8.66C5.22 9.6 5 10.78 5 12c0 3.87 3.13 7 7 7v3l5-5-5-5v3z"
+                    Fill="{DynamicResource MmTextBrush}"
+                    Stretch="Uniform" />
+            </Viewbox>
+          </Button>
+        </Grid>
+        
+        <StackPanel Spacing="6">
+          <Grid ColumnDefinitions="Auto * *" ColumnSpacing="12">
+            <TextBlock Grid.Column="0" Text="使用进度:" FontSize="16" Foreground="{DynamicResource MmSubTextBrush}" Width="65" />
+            <Grid ColumnDefinitions="* Auto" ColumnSpacing="8" Grid.Column="1">
+              <ProgressBar Value="{Binding TokensUsedPercent}" 
+                           Height="8" 
+                           Minimum="0" 
+                           Maximum="100"
+                           CornerRadius="4"
+                           Margin="0" />
+            </Grid>
+              <TextBlock Grid.Column="2" Text="{Binding TokensUsedPercentText}" FontSize="16" Width="60" TextAlignment="Right" />
+          </Grid>
+          <StackPanel Orientation="Horizontal" Spacing="4" Margin="60,0,0,0">
+            <TextBlock Text="{Binding TokensUsed}" FontSize="12" Foreground="{DynamicResource MmSubTextBrush}" />
+            <TextBlock Text="/" FontSize="12" Foreground="{DynamicResource MmSubTextBrush}" />
+            <TextBlock Text="{Binding TokensTotal}" FontSize="12" Foreground="{DynamicResource MmSubTextBrush}" />
+            <TextBlock Text="已使用" FontSize="12" Foreground="{DynamicResource MmSubTextBrush}" />
+          </StackPanel>
+        </StackPanel>
+        
+        <StackPanel Orientation="Horizontal" Spacing="24">
+          <StackPanel Spacing="4" Width="100">
+            <TextBlock Text="总配额" FontSize="12" Foreground="{DynamicResource MmSubTextBrush}" />
+            <TextBlock Text="{Binding TokensTotal}" FontSize="16" FontWeight="Normal" />
+          </StackPanel>
+          <StackPanel Spacing="4" Width="100">
+            <TextBlock Text="已使用" FontSize="12" Foreground="{DynamicResource MmSubTextBrush}" />
+            <TextBlock Text="{Binding TokensUsed}" FontSize="16" FontWeight="Normal" />
+          </StackPanel>
+          <StackPanel Spacing="4" Width="100">
+            <TextBlock Text="剩余" FontSize="12" Foreground="{DynamicResource MmSubTextBrush}" />
+            <TextBlock Text="{Binding TokensRemaining}" FontSize="16" FontWeight="Normal" />
+          </StackPanel>
+        </StackPanel>
+        
+        <StackPanel Orientation="Horizontal" Spacing="24">
+          <StackPanel Spacing="4" Width="100">
+            <TextBlock Text="基础配额" FontSize="12" Foreground="{DynamicResource MmSubTextBrush}" />
+            <TextBlock Text="{Binding TokensBaseQuota}" FontSize="14" FontWeight="Normal" />
+          </StackPanel>
+          <StackPanel Spacing="4" Width="100">
+            <TextBlock Text="临时配额" FontSize="12" Foreground="{DynamicResource MmSubTextBrush}" />
+            <TextBlock Text="{Binding TokensTempQuota}" FontSize="14" FontWeight="Normal" />
+          </StackPanel>
+        </StackPanel>
+        
+        <Border Height="1" Background="{DynamicResource MmBorderBrush}" />
+        
+        <StackPanel Spacing="8">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <TextBlock Text="下次重置:" FontSize="12" Foreground="{DynamicResource MmSubTextBrush}" Width="80" />
+            <TextBlock Text="{Binding TokensNextResetDateText}" FontSize="12" />
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <TextBlock Text="临时配额到期:" FontSize="12" Foreground="{DynamicResource MmSubTextBrush}" Width="80" />
+            <TextBlock Text="{Binding TokensTempExpiryDateText}" FontSize="12" />
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <TextBlock Text="服务到期:" FontSize="12" Foreground="{DynamicResource MmSubTextBrush}" Width="80" />
+            <TextBlock Text="{Binding TokensServiceEndDateText}" FontSize="12" />
+          </StackPanel>
+        </StackPanel>
+      </StackPanel>
+      </Border>
+    </Canvas>
+  </Grid>
+
+</UserControl>
